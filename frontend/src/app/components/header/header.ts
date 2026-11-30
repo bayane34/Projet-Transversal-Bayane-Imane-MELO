@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-header',
@@ -8,5 +9,15 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './header.css'
 })
 export class Header {
+
+  auth = inject(AuthService);
+  private router = inject(Router);
+
   menuOpen = false;
+
+  deconnexion(): void {
+    this.auth.logout();
+    this.menuOpen = false;
+    this.router.navigate(['/']);
+  }
 }

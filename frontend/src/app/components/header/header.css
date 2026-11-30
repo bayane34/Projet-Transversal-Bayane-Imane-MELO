@@ -98,3 +98,24 @@ nav a.active {
         flex-direction: column;
     }
 }
+
+.user-name {
+    color: #c65a79;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}

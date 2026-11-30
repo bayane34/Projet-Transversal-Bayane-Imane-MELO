@@ -1,20 +1,21 @@
 <header class="header">
 
-    <a routerLink="/" class="logo">
-        MELO<span>.</span>
-    </a>
+    <a routerLink="/" class="logo">MELO<span>.</span></a>
 
-    <button class="menu-toggle"
-            (click)="menuOpen = !menuOpen"
-            [attr.aria-expanded]="menuOpen"
-            aria-label="Menu">
+    <button
+        class="menu-toggle"
+        (click)="menuOpen = !menuOpen"
+        [attr.aria-expanded]="menuOpen"
+        aria-label="Menu"
+    >
         ☰
     </button>
 
     <nav [class.open]="menuOpen">
+
         <a routerLink="/"
            routerLinkActive="active"
-           [routerLinkActiveOptions]="{exact: true}">
+           [routerLinkActiveOptions]="{ exact: true }">
             Accueil
         </a>
 
@@ -31,11 +32,32 @@
         </a>
 
         <div class="auth">
-            <a routerLink="/connexion">Connexion</a>
-            <a routerLink="/inscription" class="btn-register">
-                Inscription
-            </a>
+
+            @if (auth.estConnecte()) {
+
+                <span class="user-name">
+                    {{ auth.utilisateur()?.pseudo }}
+                </span>
+
+                <button
+                    class="btn-logout"
+                    (click)="deconnexion()"
+                >
+                    Déconnexion
+                </button>
+
+            } @else {
+
+                <a routerLink="/connexion">Connexion</a>
+
+                <a routerLink="/inscription" class="btn-register">
+                    Inscription
+                </a>
+
+            }
+
         </div>
+
     </nav>
 
 </header>
