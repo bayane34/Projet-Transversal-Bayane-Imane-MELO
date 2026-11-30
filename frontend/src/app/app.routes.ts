@@ -3,10 +3,14 @@ import { Home } from './pages/home/home';
 import { Artistes } from './pages/artistes/artistes';
 import { Albums } from './pages/albums/albums';
 import { Morceaux } from './pages/morceaux/morceaux';
+import { Connexion } from './pages/connexion/connexion';
+import { Inscription } from './pages/inscription/inscription';
 
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'artistes', component: Artistes },
     { path: 'albums', component: Albums },
-    { path: 'morceaux', component: Morceaux }
+    { path: 'morceaux', component: Morceaux },
+    { path: 'connexion', component: Connexion },
+    { path: 'inscription', component: Inscription }
 ];

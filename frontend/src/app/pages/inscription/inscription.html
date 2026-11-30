@@ -1,0 +1,109 @@
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <a routerLink="/" class="logo">MELO<span>.</span></a>
+
+        <h1>Rejoignez MELO.</h1>
+
+        <p class="subtitle">
+            Découvrez, explorez et partagez votre passion pour la musique.
+        </p>
+
+        <form (ngSubmit)="inscription()">
+
+            <div class="form-group">
+                <label for="pseudo">Pseudo</label>
+
+                <input
+                    id="pseudo"
+                    type="text"
+                    name="pseudo"
+                    [(ngModel)]="pseudo"
+                    placeholder="Votre pseudo"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    placeholder="exemple@email.fr"
+                    autocomplete="email"
+                    maxlength="180"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+
+                <div class="password-field">
+
+                    <input
+                        id="password"
+                        [type]="afficherMotDePasse() ? 'text' : 'password'"
+                        name="password"
+                        [(ngModel)]="motDePasse"
+                        placeholder="8 caractères minimum"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        (click)="afficherMotDePasse.set(!afficherMotDePasse())"
+                    >
+                        {{ afficherMotDePasse() ? 'Masquer' : 'Afficher' }}
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmation">
+                    Confirmer le mot de passe
+                </label>
+
+                <input
+                    id="confirmation"
+                    [type]="afficherMotDePasse() ? 'text' : 'password'"
+                    name="confirmation"
+                    [(ngModel)]="confirmationMotDePasse"
+                    placeholder="Confirmez votre mot de passe"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            @if (erreur()) {
+                <p class="error" role="alert">{{ erreur() }}</p>
+            }
+
+            <button
+                type="submit"
+                class="btn-submit"
+                [disabled]="chargement()"
+            >
+                {{ chargement() ? 'Inscription...' : 'Créer mon compte' }}
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Déjà un compte ?
+            <a routerLink="/connexion">Se connecter</a>
+        </div>
+
+    </div>
+
+</section>
