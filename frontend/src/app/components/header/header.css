@@ -119,3 +119,11 @@ nav a.active {
     background: var(--primary);
     border-color: var(--primary);
 }
+
+nav a.user-name {
+    color: #c65a79;
+}
+
+nav a.user-name:hover {
+    color: #ffffff;
+}

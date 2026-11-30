@@ -1,0 +1,162 @@
+.profil-page {
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 5% 70px;
+    min-height: 85vh;
+}
+
+.profil-banner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 45px;
+    background: linear-gradient(120deg, #50172a, #202020);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 45px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary);
+    font-size: 48px;
+    font-weight: 900;
+    border: 2px solid #c65a79;
+}
+
+.eyebrow {
+    color: #e6a3b6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    margin: 12px 0;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+.profil-intro p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+}
+
+.informations {
+    margin-bottom: 45px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.info-item span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.info-item strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.bibliotheque-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.library-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.library-icon {
+    display: block;
+    font-size: 35px;
+    color: #c65a79;
+    margin-bottom: 20px;
+}
+
+.library-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.library-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.coming-soon {
+    display: inline-block;
+    background: #351c26;
+    color: #e6a3b6;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.message {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-secondary);
+}
+
+.error {
+    color: #ff9aab;
+}
+
+@media (max-width: 1000px) {
+    .bibliotheque-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .profil-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .info-grid,
+    .bibliotheque-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 36px;
+    }
+}

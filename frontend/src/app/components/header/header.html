@@ -35,9 +35,11 @@
 
             @if (auth.estConnecte()) {
 
-                <span class="user-name">
-                    {{ auth.utilisateur()?.pseudo }}
-                </span>
+                <a routerLink="/profil"
+   routerLinkActive="active"
+   class="user-name">
+    {{ auth.utilisateur()?.pseudo }}
+</a>
 
                 <button
                     class="btn-logout"

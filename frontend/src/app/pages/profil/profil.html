@@ -1,0 +1,101 @@
+<section class="profil-page">
+
+    @if (chargement()) {
+
+        <p class="message">Chargement de votre profil...</p>
+
+    } @else if (erreur()) {
+
+        <p class="message error">{{ erreur() }}</p>
+
+    } @else if (utilisateur(); as user) {
+
+        <div class="profil-banner">
+
+            <div class="avatar">
+                {{ user.pseudo.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="profil-intro">
+                <span class="eyebrow">MON ESPACE</span>
+                <h1>Bonjour, {{ user.pseudo }}.</h1>
+                <p>Bienvenue dans votre univers musical.</p>
+            </div>
+
+        </div>
+
+        <section class="informations">
+
+            <h2>Mes informations</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <span>Pseudo</span>
+                    <strong>{{ user.pseudo }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Adresse email</span>
+                    <strong>{{ user.email }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Membre depuis</span>
+                    <strong>
+                        {{ user.date_inscription | date:'dd/MM/yyyy' }}
+                    </strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Type de compte</span>
+                    <strong>
+                        {{ user.role === 'ROLE_ADMIN' ? 'Administrateur' : 'Membre' }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="bibliotheque">
+
+            <h2>Ma bibliothèque</h2>
+
+            <div class="bibliotheque-grid">
+
+                <article class="library-card">
+                    <span class="library-icon">♡</span>
+                    <h3>Mes albums favoris</h3>
+                    <p>Retrouvez vos albums préférés.</p>
+                    <span class="coming-soon">Bientôt disponible</span>
+                </article>
+
+                <article class="library-card">
+                    <span class="library-icon">♫</span>
+                    <h3>Mes morceaux favoris</h3>
+                    <p>Retrouvez les titres que vous aimez.</p>
+                    <span class="coming-soon">Bientôt disponible</span>
+                </article>
+
+                <article class="library-card">
+                    <span class="library-icon">☰</span>
+                    <h3>Mes playlists</h3>
+                    <p>Créez votre propre univers musical.</p>
+                    <span class="coming-soon">Bientôt disponible</span>
+                </article>
+
+                <article class="library-card">
+                    <span class="library-icon">☆</span>
+                    <h3>Mes avis</h3>
+                    <p>Retrouvez vos notes et commentaires.</p>
+                    <span class="coming-soon">Bientôt disponible</span>
+                </article>
+
+            </div>
+
+        </section>
+
+    }
+
+</section>
