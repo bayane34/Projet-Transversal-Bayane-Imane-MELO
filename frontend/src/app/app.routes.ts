@@ -13,14 +13,23 @@ import { MesAvis } from './pages/mes-avis/mes-avis';
 import { Playlists } from './pages/playlists/playlists';
 import { PlaylistDetail } from './pages/playlist-detail/playlist-detail';
 import { PlaylistsPubliques } from './pages/playlists-publiques/playlists-publiques';
+import { guestGuard } from './guards/guest.guard';
 
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'artistes', component: Artistes },
     { path: 'albums', component: Albums },
     { path: 'morceaux', component: Morceaux },
-    { path: 'connexion', component: Connexion },
-    { path: 'inscription', component: Inscription },
+    {
+  path: 'connexion',
+  component: Connexion,
+  canActivate: [guestGuard]
+},
+{
+  path: 'inscription',
+  component: Inscription,
+  canActivate: [guestGuard]
+},
     { path: 'profil', component: Profil, canActivate: [authGuard]},
     {
   path: 'profil/favoris/albums',
