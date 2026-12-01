@@ -8,6 +8,7 @@ import morceauRoutes from "./routes/morceau.routes";
 import authRoutes from './routes/auth.routes';
 import favorisRoutes from './routes/favoris.routes';
 import avisRoutes from './routes/avis.routes';
+import playlistRoutes from './routes/playlist.routes';
 
 dotenv.config();
 
@@ -30,6 +31,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/favoris', favorisRoutes);
 
 app.use('/api/avis', avisRoutes);
+
+app.use('/api/playlists', playlistRoutes);
 
 app.get("/api/health", async (req, res) => {
     try {

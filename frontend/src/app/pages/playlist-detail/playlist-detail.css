@@ -1,0 +1,437 @@
+@import '../playlists/playlists.css';
+
+/* ==============================
+   BANNIÈRE DE LA PLAYLIST
+============================== */
+
+.playlist-banner {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    background: linear-gradient(135deg, #50172a, #202020);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.banner-cover {
+    width: 200px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #801d38, #181818);
+    border-radius: 10px;
+    color: #e6a3b6;
+    font-size: 90px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.banner-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.banner-info h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 800;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.banner-info h1 span {
+    color: #c65a79;
+}
+
+.banner-info p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.banner-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.banner-meta strong {
+    color: white;
+}
+
+/* ==============================
+   CATALOGUE DES MORCEAUX
+============================== */
+
+.catalogue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.catalogue h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.catalogue input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: white;
+    font: inherit;
+    margin-bottom: 20px;
+}
+
+.catalogue input:focus {
+    outline: 1px solid #c65a79;
+}
+
+.catalogue-list {
+    max-height: 350px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #801d38 #202020;
+}
+
+.catalogue-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.catalogue-row:last-child {
+    border-bottom: none;
+}
+
+.catalogue-row h3 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.catalogue-row p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.catalogue-row button {
+    flex-shrink: 0;
+}
+
+/* ==============================
+   LISTE DES MORCEAUX
+============================== */
+
+.section-title {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.morceaux-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 20px;
+}
+
+.list-header,
+.morceau-row {
+    display: grid;
+    grid-template-columns:
+        35px
+        minmax(0, 2fr)
+        minmax(0, 1.5fr)
+        65px
+        115px;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+}
+
+.lecture-seule .list-header,
+.lecture-seule .morceau-row {
+    grid-template-columns:
+        35px
+        minmax(0, 2fr)
+        minmax(0, 1.5fr)
+        65px;
+}
+
+.list-header {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.morceau-row {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.morceau-row:last-child {
+    border-bottom: none;
+}
+
+.morceau-row:hover {
+    background: #292929;
+    border-radius: 6px;
+}
+
+.numero {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.morceau-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.morceau-cover {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #50172a, #181818);
+    border-radius: 6px;
+    color: #c65a79;
+    font-size: 24px;
+    overflow: hidden;
+}
+
+.morceau-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.morceau-details {
+    min-width: 0;
+}
+
+.morceau-details h3 {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+}
+
+.morceau-details p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-name {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.duree {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   ACTIONS SUR LES MORCEAUX
+============================== */
+
+.actions-title {
+    text-align: center;
+}
+
+.morceau-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.btn-ordre,
+.btn-retirer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-ordre {
+    color: white;
+    font-size: 18px;
+}
+
+.btn-retirer {
+    color: #c65a79;
+    font-size: 24px;
+}
+
+.btn-ordre:hover:not(:disabled),
+.btn-retirer:hover:not(:disabled) {
+    background: #401b29;
+    border-color: #c65a79;
+}
+
+.btn-ordre:disabled,
+.btn-retirer:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #c65a79;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE — TABLETTE
+============================== */
+
+@media (max-width: 900px) {
+
+    .list-header,
+    .morceau-row {
+        grid-template-columns:
+            25px minmax(0, 1fr) 50px 115px;
+        gap: 12px;
+    }
+
+    .lecture-seule .list-header,
+    .lecture-seule .morceau-row {
+        grid-template-columns:
+            25px minmax(0, 1fr) 50px;
+    }
+
+    .album-column {
+        display: none;
+    }
+}
+
+/* ==============================
+   RESPONSIVE — MOBILE
+============================== */
+
+@media (max-width: 700px) {
+
+    .playlist-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .banner-cover {
+        width: 140px;
+        font-size: 60px;
+    }
+
+    .catalogue {
+        padding: 15px;
+    }
+
+    .morceaux-list {
+        padding: 5px 10px;
+    }
+
+    .list-header,
+    .morceau-row {
+        padding: 12px 5px;
+        gap: 8px;
+        grid-template-columns:
+            18px minmax(0, 1fr) 40px 94px;
+    }
+
+    .lecture-seule .list-header,
+    .lecture-seule .morceau-row {
+        grid-template-columns:
+            18px minmax(0, 1fr) 40px;
+    }
+
+    .morceau-cover {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .morceau-info {
+        gap: 8px;
+    }
+
+    .morceau-details h3 {
+        font-size: 13px;
+    }
+
+    .morceau-details p {
+        font-size: 11px;
+    }
+
+    .btn-ordre,
+    .btn-retirer {
+        width: 28px;
+        height: 28px;
+    }
+
+    .morceau-actions {
+        gap: 4px;
+    }
+
+    .btn-ordre {
+        font-size: 15px;
+    }
+
+    .btn-retirer {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .morceau-cover {
+        display: none;
+    }
+
+    .banner-info h1 {
+        font-size: 30px;
+    }
+
+    .catalogue-row .btn-primary {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

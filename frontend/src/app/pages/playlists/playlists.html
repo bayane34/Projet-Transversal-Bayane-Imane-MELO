@@ -1,0 +1,220 @@
+<section class="favoris-page">
+
+    <a routerLink="/profil" class="back-link">
+        ← Retour à mon profil
+    </a>
+
+    <div class="page-header">
+
+        <span class="eyebrow">MA BIBLIOTHÈQUE</span>
+
+        <h1>Mes playlists<span>.</span></h1>
+
+        <p>Créez votre univers musical.</p>
+
+        <div class="header-actions">
+
+            <button
+                class="btn-primary"
+                [disabled]="enCours()"
+                (click)="nouvellePlaylist()"
+            >
+                + Nouvelle playlist
+            </button>
+
+            <a
+                routerLink="/playlists-publiques"
+                class="btn-secondary"
+            >
+                Explorer les playlists
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (formulaireOuvert()) {
+
+        <form
+            class="playlist-form"
+            (ngSubmit)="enregistrer()"
+        >
+
+            <h2>
+                {{ edition() !== null
+                    ? 'Modifier la playlist'
+                    : 'Nouvelle playlist' }}
+            </h2>
+
+            <label for="nom">Nom de la playlist</label>
+
+            <input
+                id="nom"
+                name="nom"
+                [(ngModel)]="formulaire.nom_playlist"
+                maxlength="100"
+                placeholder="Ex : Mes titres préférés"
+                required
+            >
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                [(ngModel)]="formulaire.description_playlist"
+                maxlength="2000"
+                rows="4"
+                placeholder="Décrivez votre playlist..."
+            ></textarea>
+
+            <label class="checkbox-label">
+
+                <input
+                    type="checkbox"
+                    name="visibilite"
+                    [(ngModel)]="formulaire.visibilite"
+                >
+
+                Rendre cette playlist publique
+
+            </label>
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    [disabled]="enCours()"
+                >
+                    Enregistrer
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    [disabled]="enCours()"
+                    (click)="fermerFormulaire()"
+                >
+                    Annuler
+                </button>
+
+            </div>
+
+        </form>
+
+    }
+
+    @if (chargement()) {
+
+        <p class="message">Chargement des playlists...</p>
+
+    } @else if (playlists().length === 0 && !erreur()) {
+
+        <div class="empty-state">
+
+            <div class="empty-icon">♫</div>
+
+            <h2>Aucune playlist</h2>
+
+            <p>
+                Créez votre première playlist et rassemblez
+                vos morceaux préférés.
+            </p>
+
+            <button
+                class="btn-primary"
+                (click)="nouvellePlaylist()"
+            >
+                Créer une playlist
+            </button>
+
+        </div>
+
+    } @else {
+
+        <div class="playlists-grid">
+
+            @for (playlist of playlists();
+                track playlist.id_playlist) {
+
+                <article class="playlist-card">
+
+                    <a
+                        [routerLink]="[
+                            '/playlists',
+                            playlist.id_playlist
+                        ]"
+                        class="playlist-cover"
+                    >
+                        ♫
+                    </a>
+
+                    <div class="playlist-info">
+
+                        <a
+                            [routerLink]="[
+                                '/playlists',
+                                playlist.id_playlist
+                            ]"
+                        >
+                            <h3>{{ playlist.nom_playlist }}</h3>
+                        </a>
+
+                        <p>
+                            {{ playlist.description_playlist
+                                || 'Aucune description.' }}
+                        </p>
+
+                        <div class="playlist-meta">
+
+                            <span>
+                                {{ playlist.nombre_morceaux ?? 0 }}
+                                morceau(x)
+                            </span>
+
+                            <span class="visibilite">
+                                {{ playlist.visibilite
+                                    ? 'Publique'
+                                    : 'Privée' }}
+                            </span>
+
+                        </div>
+
+                        <div class="actions">
+
+                            <button
+                                class="btn-secondary"
+                                [disabled]="enCours()"
+                                (click)="modifier(playlist)"
+                            >
+                                Modifier
+                            </button>
+
+                            <button
+                                class="btn-delete"
+                                [disabled]="enCours()"
+                                (click)="supprimer(
+                                    playlist.id_playlist
+                                )"
+                            >
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    }
+
+</section>

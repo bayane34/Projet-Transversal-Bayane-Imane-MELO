@@ -1,0 +1,35 @@
+@import '../playlists/playlists.css';
+
+.search-input {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font: inherit;
+}
+
+.search-input:focus {
+    outline: 1px solid #c65a79;
+}
+
+.playlist-card {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.playlist-card:hover {
+    transform: translateY(-4px);
+    border-color: #801d38;
+}
+
+.playlist-info p {
+    margin-bottom: 8px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+}

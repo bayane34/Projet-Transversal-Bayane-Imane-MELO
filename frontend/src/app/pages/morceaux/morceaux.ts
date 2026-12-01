@@ -3,6 +3,7 @@ import { ApiService } from '../../services/api';
 import { FavorisService } from '../../services/favoris';
 import { AuthService } from '../../services/auth';
 import { Router } from '@angular/router';
+import { PlaylistService, Playlist } from '../../services/playlist';
 
 @Component({
   selector: 'app-morceaux',
@@ -129,6 +130,79 @@ toggleFavori(id: number, event: Event): void {
         ids.filter(favori => favori !== id)
       );
     }
+  });
+}
+private playlistService = inject(PlaylistService);
+
+playlists = signal<Playlist[]>([]);
+morceauSelectionne = signal<number | null>(null);
+modalPlaylist = signal(false);
+ajoutEnCours = signal(false);
+erreurPlaylist = signal('');
+succesPlaylist = signal('');
+
+ouvrirPlaylists(id: number): void {
+
+  if (!this.auth.estConnecte()) {
+    this.router.navigate(['/connexion']);
+    return;
+  }
+
+  this.morceauSelectionne.set(id);
+  this.erreurPlaylist.set('');
+  this.succesPlaylist.set('');
+  this.playlists.set([]);
+  this.modalPlaylist.set(true);
+
+  this.playlistService.getMesPlaylists().subscribe({
+    next: data => this.playlists.set(data),
+    error: () => {
+      this.erreurPlaylist.set(
+        'Impossible de charger vos playlists.'
+      );
+    }
+  });
+}
+
+fermerPlaylists(): void {
+
+  if (this.ajoutEnCours()) return;
+
+  this.modalPlaylist.set(false);
+  this.morceauSelectionne.set(null);
+}
+
+ajouterDansPlaylist(idPlaylist: number): void {
+
+  const idMorceau = this.morceauSelectionne();
+
+  if (idMorceau === null || this.ajoutEnCours()) return;
+
+  this.ajoutEnCours.set(true);
+  this.erreurPlaylist.set('');
+  this.succesPlaylist.set('');
+
+  this.playlistService.addMorceau(
+    idPlaylist, idMorceau
+  ).subscribe({
+
+    next: () => {
+      this.ajoutEnCours.set(false);
+      this.fermerPlaylists();
+      this.succesPlaylist.set(
+        'Morceau ajouté à la playlist !'
+      );
+    },
+
+    error: err => {
+      this.erreurPlaylist.set(
+        err.error?.message ||
+        'Impossible d’ajouter le morceau.'
+      );
+
+      this.ajoutEnCours.set(false);
+    }
+
   });
 }
 }

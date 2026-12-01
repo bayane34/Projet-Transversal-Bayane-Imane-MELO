@@ -1,0 +1,261 @@
+<section class="favoris-page">
+
+    <a
+        [routerLink]="estProprietaire()
+            ? '/profil/playlists'
+            : '/playlists-publiques'"
+        class="back-link"
+    >
+        ← Retour aux playlists
+    </a>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (chargement()) {
+
+        <p class="message">Chargement...</p>
+
+    } @else if (playlist(); as p) {
+
+        <div class="playlist-banner">
+
+            <div class="banner-cover">♫</div>
+
+            <div class="banner-info">
+
+                <span class="eyebrow">
+                    PLAYLIST {{ p.visibilite ? 'PUBLIQUE' : 'PRIVÉE' }}
+                </span>
+
+                <h1>{{ p.nom_playlist }}<span>.</span></h1>
+
+                <p>
+                    {{ p.description_playlist || 'Aucune description.' }}
+                </p>
+
+                <div class="banner-meta">
+
+                    <strong>{{ p.pseudo }}</strong>
+
+                    <span>•</span>
+
+                    <span>{{ p.morceaux.length }} morceau(x)</span>
+
+                    <span>•</span>
+
+                    <span>{{ formatDuree(dureeTotale()) }}</span>
+
+                </div>
+
+                @if (estProprietaire()) {
+
+                    <button
+                        class="btn-primary"
+                        (click)="ouvrirAjout()"
+                    >
+                        {{ ajoutOuvert()
+                            ? 'Fermer le catalogue'
+                            : '+ Ajouter des morceaux' }}
+                    </button>
+
+                }
+
+            </div>
+
+        </div>
+
+        @if (ajoutOuvert() && estProprietaire()) {
+
+            <div class="catalogue">
+
+                <h2>Ajouter des morceaux</h2>
+
+                <input
+                    type="search"
+                    aria-label="Rechercher un morceau"
+                    placeholder="Rechercher un titre ou un artiste..."
+                    [value]="recherche()"
+                    (input)="recherche.set($any($event.target).value)"
+                >
+
+                <div class="catalogue-list">
+
+                    @for (m of morceauxDisponibles();
+                        track m.id_morceau) {
+
+                        <div class="catalogue-row">
+
+                            <div>
+                                <h3>{{ m.titre_morceau }}</h3>
+                                <p>{{ m.nom_artiste }}</p>
+                            </div>
+
+                            <button
+                                class="btn-primary"
+                                [disabled]="enCours()"
+                                (click)="ajouterMorceau(m.id_morceau)"
+                            >
+                                + Ajouter
+                            </button>
+
+                        </div>
+
+                    } @empty {
+
+                        <p class="message">
+                            Aucun morceau disponible.
+                        </p>
+
+                    }
+
+                </div>
+
+            </div>
+
+        }
+
+        <h2 class="section-title">Les morceaux</h2>
+
+        @if (p.morceaux.length === 0) {
+
+            <div class="empty-state">
+
+                <div class="empty-icon">♫</div>
+
+                <h2>Cette playlist est vide</h2>
+
+                <p>Aucun morceau pour le moment.</p>
+
+                @if (estProprietaire() && !ajoutOuvert()) {
+
+                    <button
+                        class="btn-primary"
+                        (click)="ouvrirAjout()"
+                    >
+                        Ajouter des morceaux
+                    </button>
+
+                }
+
+            </div>
+
+        } @else {
+
+            <div
+                class="morceaux-list"
+                [class.lecture-seule]="!estProprietaire()"
+            >
+
+                <div class="list-header">
+
+                    <span>#</span>
+                    <span>Titre</span>
+                    <span class="album-column">Album</span>
+                    <span>Durée</span>
+
+                    @if (estProprietaire()) {
+                        <span class="actions-title">Actions</span>
+                    }
+
+                </div>
+
+                @for (m of p.morceaux;
+                    track m.id_morceau;
+                    let i = $index) {
+
+                    <article class="morceau-row">
+
+                        <span class="numero">{{ i + 1 }}</span>
+
+                        <div class="morceau-info">
+
+                            <div class="morceau-cover">
+
+                                @if (m.pochette) {
+
+                                    <img
+                                        [src]="m.pochette"
+                                        [alt]="m.titre_album"
+                                        loading="lazy"
+                                    >
+
+                                } @else {
+
+                                    ♫
+
+                                }
+
+                            </div>
+
+                            <div class="morceau-details">
+
+                                <h3>{{ m.titre_morceau }}</h3>
+
+                                <p>{{ m.nom_artiste }}</p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="album-column album-name">
+                            {{ m.titre_album }}
+                        </span>
+
+                        <span class="duree">
+                            {{ formatDuree(m.duree || 0) }}
+                        </span>
+
+                        @if (estProprietaire()) {
+
+                            <div class="morceau-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn-ordre"
+                                    aria-label="Monter le morceau"
+                                    title="Monter le morceau"
+                                    [disabled]="i === 0 || enCours()"
+                                    (click)="deplacerMorceau(i, -1)"
+                                >
+                                    ↑
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-ordre"
+                                    aria-label="Descendre le morceau"
+                                    title="Descendre le morceau"
+                                    [disabled]="i === p.morceaux.length - 1 || enCours()"
+                                    (click)="deplacerMorceau(i, 1)"
+                                >
+                                    ↓
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-retirer"
+                                    aria-label="Retirer le morceau"
+                                    title="Retirer le morceau"
+                                    [disabled]="enCours()"
+                                    (click)="retirerMorceau(m.id_morceau)"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                        }
+
+                    </article>
+
+                }
+
+            </div>
+
+        }
+
+    }
+
+</section>

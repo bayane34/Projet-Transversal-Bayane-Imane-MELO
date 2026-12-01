@@ -1,0 +1,92 @@
+<section class="favoris-page">
+
+    <a routerLink="/profil/playlists" class="back-link">
+        ← Mes playlists
+    </a>
+
+    <div class="page-header">
+
+        <span class="eyebrow">COMMUNAUTÉ MELO</span>
+
+        <h1>Explorez les playlists<span>.</span></h1>
+
+        <p>Découvrez les univers musicaux de la communauté.</p>
+
+    </div>
+
+    <input
+        class="search-input"
+        type="search"
+        placeholder="Rechercher une playlist ou un utilisateur..."
+        [value]="recherche()"
+        (input)="recherche.set($any($event.target).value)"
+    >
+
+    @if (erreur()) {
+
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+
+    } @else if (chargement()) {
+
+        <p class="message">Chargement...</p>
+
+    } @else {
+
+        <div class="playlists-grid">
+
+            @for (p of playlistsFiltrees();
+                track p.id_playlist) {
+
+                <a
+                    class="playlist-card"
+                    [routerLink]="['/playlists', p.id_playlist]"
+                >
+
+                    <div class="playlist-cover">♫</div>
+
+                    <div class="playlist-info">
+
+                        <h3>{{ p.nom_playlist }}</h3>
+
+                        <p>Par {{ p.pseudo }}</p>
+
+                        <p>
+                            {{ p.description_playlist
+                                || 'Aucune description.' }}
+                        </p>
+
+                        <div class="playlist-meta">
+
+                            <span>
+                                {{ p.nombre_morceaux ?? 0 }} morceau(x)
+                            </span>
+
+                            <span class="visibilite">
+                                Publique
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            } @empty {
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">♫</div>
+
+                    <h2>Aucune playlist trouvée</h2>
+
+                    <p>Découvrez bientôt de nouvelles playlists.</p>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</section>

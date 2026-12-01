@@ -10,6 +10,9 @@ import { authGuard } from './guards/auth.guard';
 import { FavorisAlbums } from './pages/favoris-albums/favoris-albums';
 import { FavorisMorceaux } from './pages/favoris-morceaux/favoris-morceaux';
 import { MesAvis } from './pages/mes-avis/mes-avis';
+import { Playlists } from './pages/playlists/playlists';
+import { PlaylistDetail } from './pages/playlist-detail/playlist-detail';
+import { PlaylistsPubliques } from './pages/playlists-publiques/playlists-publiques';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -32,6 +35,21 @@ export const routes: Routes = [
 {
   path: 'profil/mes-avis',
   component: MesAvis,
+  canActivate: [authGuard]
+},
+{
+  path: 'profil/playlists',
+  component: Playlists,
+  canActivate: [authGuard]
+},
+{
+  path: 'playlists/:id',
+  component: PlaylistDetail,
+  canActivate: [authGuard]
+},
+{
+  path: 'playlists-publiques',
+  component: PlaylistsPubliques,
   canActivate: [authGuard]
 },
 ];
