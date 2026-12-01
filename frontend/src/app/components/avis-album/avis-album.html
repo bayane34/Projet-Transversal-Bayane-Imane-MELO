@@ -1,0 +1,130 @@
+<section class="avis-section">
+
+    <div class="avis-header">
+        <h2>Avis de la communauté<span>.</span></h2>
+
+        <div class="stats">
+            <strong>
+                {{ moyenne() === null
+                    ? 'Non noté'
+                    : moyenne() + '/5' }}
+            </strong>
+
+            <span>{{ nombreAvis() }} avis</span>
+        </div>
+    </div>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (chargement()) {
+
+        <p>Chargement des avis...</p>
+
+    } @else {
+
+        @if (auth.estConnecte()) {
+
+            <form class="avis-form" (ngSubmit)="publier()">
+
+                <h3>
+                    {{ monAvis()
+                        ? 'Modifier mon avis'
+                        : 'Donner mon avis' }}
+                </h3>
+
+                <div class="etoiles">
+                    @for (n of etoiles; track n) {
+                        <button
+                            type="button"
+                            [class.active]="n <= note()"
+                            [attr.aria-label]="'Noter ' + n + ' sur 5'"
+                            [attr.aria-pressed]="n === note()"
+                            (click)="note.set(n)"
+                        >
+                            {{ n <= note() ? '★' : '☆' }}
+                        </button>
+                    }
+                </div>
+
+                <textarea
+                    name="commentaire"
+                    [(ngModel)]="commentaire"
+                    maxlength="2000"
+                    placeholder="Que pensez-vous de cet album ?"
+                    rows="4"
+                ></textarea>
+
+                <div class="actions">
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                        [disabled]="enCours() || note() === 0"
+                    >
+                        {{ monAvis()
+                            ? 'Modifier'
+                            : 'Publier mon avis' }}
+                    </button>
+
+                    @if (monAvis()) {
+                        <button
+                            type="button"
+                            class="btn-delete"
+                            [disabled]="enCours()"
+                            (click)="supprimer()"
+                        >
+                            Supprimer
+                        </button>
+                    }
+                </div>
+
+            </form>
+
+        } @else {
+
+            <p class="connexion-message">
+                <a routerLink="/connexion">Connectez-vous</a>
+                pour donner votre avis.
+            </p>
+
+        }
+
+        <div class="avis-list">
+
+            @for (a of avis(); track a.id_avis) {
+
+                <article class="avis-card">
+
+                    <div class="card-header">
+                        <strong>{{ a.pseudo }}</strong>
+
+                        <span class="note">
+                            {{ '★'.repeat(a.note) }}
+                            {{ '☆'.repeat(5 - a.note) }}
+                        </span>
+                    </div>
+
+                    <small>
+                        {{ a.date_publication | date:'dd/MM/yyyy' }}
+                    </small>
+
+                    @if (a.commentaire) {
+                        <p>{{ a.commentaire }}</p>
+                    }
+
+                </article>
+
+            } @empty {
+
+                <p class="empty">
+                    Aucun avis pour le moment.
+                </p>
+
+            }
+
+        </div>
+
+    }
+
+</section>

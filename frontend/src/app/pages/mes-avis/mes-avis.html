@@ -1,0 +1,159 @@
+<section class="favoris-page">
+
+    <a routerLink="/profil" class="back-link">
+        ← Retour à mon profil
+    </a>
+
+    <div class="page-header">
+        <span class="eyebrow">MA BIBLIOTHÈQUE</span>
+        <h1>Mes avis<span>.</span></h1>
+        <p>Retrouvez et gérez vos notes et commentaires.</p>
+
+        @if (!chargement()) {
+            <span class="compteur">
+                {{ avis().length }} avis
+            </span>
+        }
+    </div>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (chargement()) {
+
+        <p class="message">Chargement de vos avis...</p>
+
+    } @else if (avis().length === 0 && !erreur()) {
+
+        <div class="empty-state">
+            <div class="empty-icon">☆</div>
+            <h2>Aucun avis publié</h2>
+            <p>Découvrez des albums et partagez votre opinion.</p>
+
+            <a routerLink="/albums" class="btn-explorer">
+                Explorer les albums
+            </a>
+        </div>
+
+    } @else {
+
+        <div class="avis-list">
+
+            @for (a of avis(); track a.id_avis) {
+
+                <article class="avis-card">
+
+                    <div class="album-header">
+
+                        <div class="cover">
+                            @if (a.pochette) {
+                                <img
+                                    [src]="a.pochette"
+                                    [alt]="a.titre_album"
+                                >
+                            } @else {
+                                ♫
+                            }
+                        </div>
+
+                        <div class="album-details">
+                            <h3>{{ a.titre_album }}</h3>
+                            <p>{{ a.nom_artiste }}</p>
+
+                            <small>
+                                {{ a.date_publication | date:'dd/MM/yyyy' }}
+                            </small>
+                        </div>
+
+                        <span class="note">
+                            {{ '★'.repeat(a.note) }}
+                            {{ '☆'.repeat(5 - a.note) }}
+                        </span>
+
+                    </div>
+
+                    @if (edition() === a.id_avis) {
+
+                        <form (ngSubmit)="enregistrer(a.id_avis)">
+
+                            <label for="note">Votre note</label>
+
+                            <select
+                                id="note"
+                                name="note"
+                                [(ngModel)]="note"
+                            >
+                                @for (n of [1,2,3,4,5]; track n) {
+                                    <option [ngValue]="n">
+                                        {{ n }}/5
+                                    </option>
+                                }
+                            </select>
+
+                            <textarea
+                                name="commentaire"
+                                [(ngModel)]="commentaire"
+                                maxlength="2000"
+                                rows="4"
+                                placeholder="Votre commentaire"
+                            ></textarea>
+
+                            <div class="actions">
+                                <button
+                                    type="submit"
+                                    class="btn-primary"
+                                    [disabled]="enCours()"
+                                >
+                                    Enregistrer
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-secondary"
+                                    [disabled]="enCours()"
+                                    (click)="annuler()"
+                                >
+                                    Annuler
+                                </button>
+                            </div>
+
+                        </form>
+
+                    } @else {
+
+                        <p class="commentaire">
+                            {{ a.commentaire || 'Aucun commentaire.' }}
+                        </p>
+
+                        <div class="actions">
+
+                            <button
+                                class="btn-secondary"
+                                [disabled]="enCours()"
+                                (click)="modifier(a)"
+                            >
+                                Modifier
+                            </button>
+
+                            <button
+                                class="btn-delete"
+                                [disabled]="enCours()"
+                                (click)="supprimer(a.id_avis)"
+                            >
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    }
+
+                </article>
+
+            }
+
+        </div>
+
+    }
+
+</section>

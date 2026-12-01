@@ -9,6 +9,7 @@ import { Profil } from './pages/profil/profil';
 import { authGuard } from './guards/auth.guard';
 import { FavorisAlbums } from './pages/favoris-albums/favoris-albums';
 import { FavorisMorceaux } from './pages/favoris-morceaux/favoris-morceaux';
+import { MesAvis } from './pages/mes-avis/mes-avis';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -26,6 +27,11 @@ export const routes: Routes = [
 {
   path: 'profil/favoris/morceaux',
   component: FavorisMorceaux,
+  canActivate: [authGuard]
+},
+{
+  path: 'profil/mes-avis',
+  component: MesAvis,
   canActivate: [authGuard]
 },
 ];
