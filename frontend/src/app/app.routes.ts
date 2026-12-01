@@ -7,6 +7,8 @@ import { Connexion } from './pages/connexion/connexion';
 import { Inscription } from './pages/inscription/inscription';
 import { Profil } from './pages/profil/profil';
 import { authGuard } from './guards/auth.guard';
+import { FavorisAlbums } from './pages/favoris-albums/favoris-albums';
+import { FavorisMorceaux } from './pages/favoris-morceaux/favoris-morceaux';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -16,4 +18,14 @@ export const routes: Routes = [
     { path: 'connexion', component: Connexion },
     { path: 'inscription', component: Inscription },
     { path: 'profil', component: Profil, canActivate: [authGuard]},
+    {
+  path: 'profil/favoris/albums',
+  component: FavorisAlbums,
+  canActivate: [authGuard]
+},
+{
+  path: 'profil/favoris/morceaux',
+  component: FavorisMorceaux,
+  canActivate: [authGuard]
+},
 ];

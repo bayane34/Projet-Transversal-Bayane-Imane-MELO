@@ -1,78 +1,107 @@
-<section class="page">
+<section class="albums-page">
 
-    <div class="page-heading">
-        <span class="eyebrow">Le catalogue MELO</span>
-
-        <h1>Explorez les <span>albums.</span></h1>
-
-        <p>
-            Retrouvez vos albums préférés et découvrez
-            de nouveaux univers musicaux.
-        </p>
+    <div class="page-header">
+        <h1>Albums<span>.</span></h1>
+        <p>Explorez notre catalogue et découvrez de nouveaux albums.</p>
     </div>
 
     <div class="filters">
 
         <input
             type="search"
-            class="search"
             placeholder="Rechercher un album ou un artiste..."
-            aria-label="Rechercher un album ou un artiste"
+            [value]="recherche()"
             (input)="recherche.set($any($event.target).value)"
         >
 
         <select
-            aria-label="Filtrer par genre"
+            [value]="genreSelectionne()"
             (change)="genreSelectionne.set($any($event.target).value)"
         >
             <option value="">Tous les genres</option>
 
             @for (genre of genres(); track genre) {
-                <option [value]="genre">{{ genre }}</option>
+                <option [value]="genre">
+                    {{ genre }}
+                </option>
             }
 
         </select>
 
     </div>
 
+    @if (erreurFavoris()) {
+        <p class="erreur-favoris" role="alert">
+            {{ erreurFavoris() }}
+        </p>
+    }
+
     @if (chargement()) {
-        <p>Chargement des albums...</p>
+
+        <p class="message">Chargement des albums...</p>
+
     } @else if (erreur()) {
-        <p class="error">{{ erreur() }}</p>
+
+        <p class="message error">{{ erreur() }}</p>
+
     } @else {
 
-        <p class="results">
-            {{ albumsFiltres().length }} album(s)
-        </p>
-
-        <div class="cards">
+        <div class="albums-grid">
 
             @for (album of albumsFiltres(); track album.id_album) {
 
                 <article class="album-card">
 
-                    @if (album.pochette) {
-                        <img
-                            [src]="album.pochette"
-                            [alt]="album.titre_album"
-                            loading="lazy"
+                    <div class="album-cover">
+
+                        @if (album.pochette) {
+
+                            <img
+                                [src]="album.pochette"
+                                [alt]="album.titre_album"
+                                loading="lazy"
+                            >
+
+                        } @else {
+
+                            <div class="placeholder">♫</div>
+
+                        }
+
+                    </div>
+
+                    <div class="album-info">
+
+                        <h3>{{ album.titre_album }}</h3>
+
+                        <p>{{ album.nom_artiste }}</p>
+
+                        <span class="genre">
+                            {{ album.nom_genre }}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="btn-favori"
+                            [class.favori-actif]="estFavori(album.id_album)"
+                            [disabled]="favorisEnCours().includes(album.id_album)"
+                            [attr.aria-pressed]="estFavori(album.id_album)"
+                            [attr.aria-label]="estFavori(album.id_album)
+                                ? 'Retirer des favoris'
+                                : 'Ajouter aux favoris'"
+                            (click)="toggleFavori(album.id_album, $event)"
                         >
-                    } @else {
-                        <div class="placeholder">♫</div>
-                    }
+                            {{ estFavori(album.id_album) ? '♥' : '♡' }}
+                        </button>
 
-                    <h2>{{ album.titre_album }}</h2>
-
-                    <p>{{ album.nom_artiste }}</p>
-
-                    <span class="genre">
-                        {{ album.nom_genre }}
-                    </span>
+                    </div>
 
                 </article>
 
             } @empty {
-                <p>Aucun album trouvé.</p>
+
+                <p class="message">Aucun album trouvé.</p>
+
             }
 
         </div>

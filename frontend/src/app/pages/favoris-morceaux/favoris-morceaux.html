@@ -1,0 +1,118 @@
+<section class="favoris-page">
+
+    <a routerLink="/profil" class="back-link">
+        ← Retour à mon profil
+    </a>
+
+    <div class="page-header">
+
+        <span class="eyebrow">MA BIBLIOTHÈQUE</span>
+
+        <h1>Mes morceaux favoris<span>.</span></h1>
+
+        <p>Retrouvez tous les titres que vous aimez.</p>
+
+        @if (!chargement()) {
+            <span class="compteur">
+                {{ morceaux().length }} morceau(x)
+            </span>
+        }
+
+    </div>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (chargement()) {
+
+        <p class="message">Chargement de vos favoris...</p>
+
+    } @else if (morceaux().length === 0 && !erreur()) {
+
+        <div class="empty-state">
+
+            <div class="empty-icon">♫</div>
+
+            <h2>Aucun morceau favori</h2>
+
+            <p>
+                Explorez le catalogue et ajoutez vos titres
+                préférés à votre bibliothèque.
+            </p>
+
+            <a routerLink="/morceaux" class="btn-explorer">
+                Explorer les morceaux
+            </a>
+
+        </div>
+
+    } @else if (morceaux().length > 0) {
+
+        <div class="morceaux-list">
+
+            <div class="list-header">
+                <span>#</span>
+                <span>Titre</span>
+                <span class="album-column">Album</span>
+                <span>Durée</span>
+                <span>Favori</span>
+            </div>
+
+            @for (morceau of morceaux(); track morceau.id_morceau; let i = $index) {
+
+                <article class="morceau-row">
+
+                    <span class="numero">{{ i + 1 }}</span>
+
+                    <div class="morceau-info">
+
+                        <div class="morceau-cover">
+
+                            @if (morceau.pochette) {
+                                <img
+                                    [src]="morceau.pochette"
+                                    [alt]="morceau.titre_album"
+                                    loading="lazy"
+                                >
+                            } @else {
+                                ♫
+                            }
+
+                        </div>
+
+                        <div class="morceau-details">
+                            <h3>{{ morceau.titre_morceau }}</h3>
+                            <p>{{ morceau.nom_artiste }}</p>
+                        </div>
+
+                    </div>
+
+                    <span class="album-column album-name">
+                        {{ morceau.titre_album }}
+                    </span>
+
+                    <span class="duree">
+                        {{ formatDuree(morceau.duree) }}
+                    </span>
+
+                    <button
+                        type="button"
+                        class="btn-favori favori-actif"
+                        [disabled]="suppressionEnCours().includes(morceau.id_morceau)"
+                        (click)="retirerFavori(morceau.id_morceau)"
+                        aria-label="Retirer des favoris"
+                        title="Retirer des favoris"
+                    >
+                        ♥
+                    </button>
+
+                </article>
+
+            }
+
+        </div>
+
+    }
+
+</section>

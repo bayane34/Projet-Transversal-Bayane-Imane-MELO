@@ -1,0 +1,103 @@
+<section class="favoris-page">
+
+    <a routerLink="/profil" class="back-link">
+        ← Retour à mon profil
+    </a>
+
+    <div class="page-header">
+
+        <span class="eyebrow">MA BIBLIOTHÈQUE</span>
+
+        <h1>Mes albums favoris<span>.</span></h1>
+
+        <p>Retrouvez tous les albums que vous aimez.</p>
+
+        @if (!chargement()) {
+            <span class="compteur">
+                {{ albums().length }} album(s)
+            </span>
+        }
+
+    </div>
+
+    @if (erreur()) {
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    @if (chargement()) {
+
+        <p class="message">Chargement de vos favoris...</p>
+
+    } @else if (albums().length === 0 && !erreur()) {
+
+        <div class="empty-state">
+
+            <div class="empty-icon">♡</div>
+
+            <h2>Aucun album favori</h2>
+
+            <p>
+                Explorez le catalogue et ajoutez les albums
+                que vous aimez à votre bibliothèque.
+            </p>
+
+            <a routerLink="/albums" class="btn-explorer">
+                Explorer les albums
+            </a>
+
+        </div>
+
+    } @else {
+
+        <div class="albums-grid">
+
+            @for (album of albums(); track album.id_album) {
+
+                <article class="album-card">
+
+                    <div class="album-cover">
+
+                        @if (album.pochette) {
+                            <img
+                                [src]="album.pochette"
+                                [alt]="album.titre_album"
+                                loading="lazy"
+                            >
+                        } @else {
+                            <div class="placeholder">♫</div>
+                        }
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-favori"
+                        [disabled]="suppressionEnCours().includes(album.id_album)"
+                        (click)="retirerFavori(album.id_album)"
+                        aria-label="Retirer des favoris"
+                        title="Retirer des favoris"
+                    >
+                        ♥
+                    </button>
+
+                    <div class="album-info">
+
+                        <h3>{{ album.titre_album }}</h3>
+
+                        <p>{{ album.nom_artiste }}</p>
+
+                        <span class="genre">
+                            {{ album.nom_genre }}
+                        </span>
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    }
+
+</section>

@@ -160,3 +160,22 @@ h2 {
         font-size: 36px;
     }
 }
+
+a.library-card {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+a.library-card:hover {
+    transform: translateY(-4px);
+    border-color: #801d38;
+}
+
+.library-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #c65a79;
+    font-size: 13px;
+    font-weight: 600;
+}
