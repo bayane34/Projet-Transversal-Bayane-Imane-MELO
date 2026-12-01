@@ -34,7 +34,7 @@
             @for (artiste of artistesFiltres();
                   track artiste.id_artiste) {
 
-                <article class="artist-card">
+                <a class="artist-card" [routerLink]="['/artistes', artiste.id_artiste]">
 
                     @if (artiste.photo_artiste) {
                         <img
@@ -49,7 +49,7 @@
                     <h2>{{ artiste.nom_artiste }}</h2>
                     <p>{{ artiste.pays }}</p>
 
-                </article>
+                </a>
 
             } @empty {
                 <p>Aucun artiste trouvé.</p>

@@ -12,7 +12,9 @@ export class ApiService {
   getArtistes() {
     return this.http.get<any[]>(`${this.apiUrl}/artistes`);
   }
-
+  getArtisteById(id: number) {
+    return this.http.get<any>(`${this.apiUrl}/artistes/${id}`);
+  }
   getAlbums() {
     return this.http.get<any[]>(`${this.apiUrl}/albums`);
   }

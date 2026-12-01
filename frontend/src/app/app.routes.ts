@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Artistes } from './pages/artistes/artistes';
+import { ArtisteDetail } from './pages/artiste-detail/artiste-detail';
 import { Albums } from './pages/albums/albums';
 import { Morceaux } from './pages/morceaux/morceaux';
 import { Connexion } from './pages/connexion/connexion';
@@ -18,6 +19,7 @@ import { guestGuard } from './guards/guest.guard';
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'artistes', component: Artistes },
+    { path: 'artistes/:id', component: ArtisteDetail },
     { path: 'albums', component: Albums },
     { path: 'morceaux', component: Morceaux },
     {

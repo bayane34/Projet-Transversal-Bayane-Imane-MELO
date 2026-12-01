@@ -1,9 +1,9 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ApiService } from '../../services/api';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-artistes',
-  imports: [],
+ imports: [RouterLink],
   templateUrl: './artistes.html',
   styleUrl: './artistes.css'
 })

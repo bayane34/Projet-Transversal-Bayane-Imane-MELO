@@ -124,3 +124,15 @@ h1 span {
         font-size: 16px;
     }
 }
+
+a.artist-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+a.artist-card:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}

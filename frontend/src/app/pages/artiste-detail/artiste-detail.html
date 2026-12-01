@@ -1,0 +1,94 @@
+
+<section class="artiste-detail">
+
+  <a routerLink="/artistes" class="retour">
+    ← Retour aux artistes
+  </a>
+
+  @if (chargement()) {
+    <p class="message">Chargement de l'artiste...</p>
+  }
+
+  @else if (erreur()) {
+    <p class="message erreur">{{ erreur() }}</p>
+  }
+
+  @else if (artiste()) {
+
+    <div class="artiste-header">
+
+      @if (artiste().photo_artiste) {
+        <img
+          class="photo-artiste"
+          [src]="artiste().photo_artiste"
+          [alt]="artiste().nom_artiste">
+      } @else {
+        <div class="photo-placeholder">
+          {{ artiste().nom_artiste.charAt(0) }}
+        </div>
+      }
+
+      <div class="artiste-infos">
+
+        <span class="categorie">ARTISTE</span>
+
+        <h1>{{ artiste().nom_artiste }}</h1>
+
+        <p class="pays">
+          {{ artiste().pays || 'Pays non renseigné' }}
+        </p>
+
+        <p class="nombre-albums">
+          {{ artiste().albums.length }} album(s)
+        </p>
+
+      </div>
+    </div>
+
+    <section class="biographie">
+      <h2>Biographie</h2>
+
+      <p>
+        {{ artiste().biographie || 'Aucune biographie disponible pour le moment.' }}
+      </p>
+    </section>
+
+    <section class="discographie">
+
+      <h2>Discographie</h2>
+
+      <div class="albums-grid">
+
+        @for (album of artiste().albums; track album.id_album) {
+
+          <article class="album-card">
+
+            @if (album.pochette) {
+              <img
+                class="pochette"
+                [src]="album.pochette"
+                [alt]="album.titre_album">
+            } @else {
+              <div class="pochette-placeholder">♫</div>
+            }
+
+            <h3>{{ album.titre_album }}</h3>
+
+            <p>
+              {{ album.date_sortie
+                ? (album.date_sortie | date:'dd/MM/yyyy':'UTC')
+                : 'Date inconnue' }}
+            </p>
+
+          </article>
+
+        } @empty {
+          <p>Aucun album disponible.</p>
+        }
+
+      </div>
+    </section>
+  }
+
+</section>
+
