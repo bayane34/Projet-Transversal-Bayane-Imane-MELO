@@ -77,12 +77,13 @@
                     aria-label="Rechercher un morceau"
                     placeholder="Rechercher un titre ou un artiste..."
                     [value]="recherche()"
-                    (input)="recherche.set($any($event.target).value)"
+                    (input)="recherche.set($any($event.target).value); limite.set(50)"
                 >
 
+        <p class="catalogue-count" role="status">{{ visibles().length }} sur {{ morceauxDisponibles().length }} morceaux</p>
                 <div class="catalogue-list">
 
-                    @for (m of morceauxDisponibles();
+                    @for (m of visibles();
                         track m.id_morceau) {
 
                         <div class="catalogue-row">
@@ -112,6 +113,9 @@
 
                 </div>
 
+        @if (visibles().length < morceauxDisponibles().length) {
+            <button type="button" class="more-results" (click)="limite.set(limite() + 50)">Afficher 50 titres de plus</button>
+        }
             </div>
 
         }

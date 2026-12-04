@@ -20,6 +20,9 @@ export class Morceaux implements OnInit {
   chargement = signal(true);
   erreur = signal('');
 
+  limite = signal(50);
+  visibles = computed(() => this.morceauxFiltres().slice(0, this.limite()));
+
   morceauxFiltres = computed(() => {
     const recherche = this.recherche().toLowerCase().trim();
 

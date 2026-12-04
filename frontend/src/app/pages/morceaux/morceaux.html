@@ -11,7 +11,7 @@
             type="search"
             placeholder="Rechercher un morceau, un artiste..."
             [value]="recherche()"
-            (input)="recherche.set($any($event.target).value)"
+            (input)="recherche.set($any($event.target).value); limite.set(50)"
         >
 
     </div>
@@ -34,6 +34,7 @@
 
     } @else {
 
+        <p class="catalogue-count" role="status">{{ visibles().length }} sur {{ morceauxFiltres().length }} morceaux</p>
         <div class="morceaux-list">
 
             <div class="list-header">
@@ -44,7 +45,7 @@
                 <span>Actions</span>
             </div>
 
-            @for (morceau of morceauxFiltres();
+            @for (morceau of visibles();
                 track morceau.id_morceau;
                 let i = $index) {
 
@@ -107,6 +108,9 @@
 
         </div>
 
+        @if (visibles().length < morceauxFiltres().length) {
+            <button type="button" class="more-results" (click)="limite.set(limite() + 50)">Afficher 50 titres de plus</button>
+        }
     }
 
     @if (modalPlaylist()) {

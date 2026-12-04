@@ -14,7 +14,7 @@ import adminRoutes from './routes/admin.routes';
 
 dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(cors({
@@ -52,7 +52,7 @@ app.get("/api/health", async (req, res) => {
     }
 });
 
-pool.connect()
+if (require.main === module) pool.connect()
     .then(() => {
         console.log("Connexion SQL Server réussie");
 

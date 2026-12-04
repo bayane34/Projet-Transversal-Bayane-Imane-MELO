@@ -1,3 +1,4 @@
+import { CoverFallback } from '../../components/cover-fallback';
 ﻿import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ApiService } from '../../services/api';
 import { FavorisService } from '../../services/favoris';
@@ -6,7 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-albums',
-  imports: [RouterLink],
+  imports: [CoverFallback, RouterLink],
   templateUrl: './albums.html',
   styleUrl: './albums.css'
 })

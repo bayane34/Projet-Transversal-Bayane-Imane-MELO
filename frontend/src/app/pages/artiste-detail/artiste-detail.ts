@@ -1,3 +1,4 @@
+import { CoverFallback } from '../../components/cover-fallback';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -5,7 +6,7 @@ import { ApiService } from '../../services/api';
 
 @Component({
   selector: 'app-artiste-detail',
-  imports: [RouterLink, DatePipe],
+  imports: [CoverFallback, RouterLink, DatePipe],
   templateUrl: './artiste-detail.html',
   styleUrl: './artiste-detail.css'
 })

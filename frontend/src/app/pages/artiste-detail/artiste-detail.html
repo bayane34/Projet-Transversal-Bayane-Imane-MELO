@@ -38,6 +38,12 @@
           {{ artiste().pays || 'Pays non renseigné' }}
         </p>
 
+        @if (artiste().type_mb === 'Person' || artiste().type_mb === 'Group') {
+          <p>{{ artiste().type_mb === 'Person' ? 'Artiste solo' : 'Groupe' }}
+            @if (artiste().debut_mb) { · {{ artiste().type_mb === 'Person' ? 'Naissance' : 'Formation' }} en {{ artiste().debut_mb.slice(0, 4) }} }
+            @if (artiste().lieu_mb) { · {{ artiste().lieu_mb }} }
+          </p>
+        }
         <p class="nombre-albums">
           {{ artiste().albums.length }} album(s)
         </p>
@@ -45,14 +51,19 @@
       </div>
     </div>
 
+    @if (artiste().mbid) {
+      <a class="source-link" [href]="'https://musicbrainz.org/artist/' + artiste().mbid">Artiste sur MusicBrainz ↗</a>
+    }
+    @if (artiste().biographie) {
     <section class="biographie">
       <h2>Biographie</h2>
 
       <p>
-        {{ artiste().biographie || 'Aucune biographie disponible pour le moment.' }}
+        {{ artiste().biographie }}
       </p>
     </section>
 
+    }
     <section class="discographie">
 
       <h2>Discographie</h2>
@@ -65,7 +76,7 @@
 
             @if (album.pochette) {
               <img
-                class="pochette"
+                appCover class="pochette"
                 [src]="album.pochette"
                 [alt]="album.titre_album">
             } @else {
@@ -77,7 +88,7 @@
             <p>
               {{ album.date_sortie
                 ? (album.date_sortie | date:'dd/MM/yyyy':'UTC')
-                : 'Date inconnue' }}
+                : (album.date_musicbrainz || 'Date inconnue') }}
             </p>
 
           </a>

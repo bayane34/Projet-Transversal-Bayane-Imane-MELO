@@ -8,13 +8,13 @@
     <div class="filters">
 
         <input
-            type="search"
+            type="search" aria-label="Rechercher un album ou un artiste"
             placeholder="Rechercher un album ou un artiste..."
             [value]="recherche()"
             (input)="recherche.set($any($event.target).value)"
         >
 
-        <select
+        <select aria-label="Filtrer par genre"
             [value]="genreSelectionne()"
             (change)="genreSelectionne.set($any($event.target).value)"
         >
@@ -46,6 +46,7 @@
 
     } @else {
 
+        <p class="catalogue-count" role="status">{{ albumsFiltres().length }} albums</p>
         <div class="albums-grid">
 
             @for (album of albumsFiltres(); track album.id_album) {
@@ -57,7 +58,7 @@
                         @if (album.pochette) {
 
                             <img
-                                [src]="album.pochette"
+                                appCover [src]="album.pochette"
                                 [alt]="album.titre_album"
                                 loading="lazy"
                             >

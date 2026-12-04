@@ -18,7 +18,7 @@
 
       @if (a.pochette) {
         <img
-          class="pochette"
+          appCover class="pochette"
           [src]="a.pochette"
           [alt]="a.titre_album">
       } @else {
@@ -42,10 +42,13 @@
           ·
           {{ a.date_sortie
             ? (a.date_sortie | date:'dd/MM/yyyy':'UTC')
-            : 'Date inconnue' }}
+            : (a.date_musicbrainz || 'Date inconnue') }}
         </p>
 
-        <p>{{ a.morceaux.length }} morceau(x)</p>
+        <p>{{ a.morceaux.length }} titres</p>
+        @if (a.mbid) {
+          <a class="source-link" [href]="'https://musicbrainz.org/release/' + a.mbid">Édition sur MusicBrainz ↗</a>
+        }
 
         <button
           type="button"

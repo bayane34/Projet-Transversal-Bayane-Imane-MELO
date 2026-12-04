@@ -1,6 +1,13 @@
 import { Request, Response } from "express";
 import { pool } from "../config/database";
 
+function catalogueGenre<T extends { nom_genre: string; genre_musicbrainz?: string }>(album: T) {
+    if (album.nom_genre === 'Non renseigné' && album.genre_musicbrainz) {
+        return { ...album, nom_genre: album.genre_musicbrainz };
+    }
+    return album;
+}
+
 export const getAlbums = async (req: Request, res: Response) => {
     try {
         const result = await pool.request().query(`
@@ -13,7 +20,7 @@ export const getAlbums = async (req: Request, res: Response) => {
             ORDER BY Album.titre_album
         `);
 
-        res.json(result.recordset);
+        res.json(result.recordset.map(catalogueGenre));
 
     } catch (error) {
         console.error(error);
@@ -61,7 +68,7 @@ export const getAlbumById = async (req: Request, res: Response) => {
             `);
 
         return res.json({
-            ...album.recordset[0],
+            ...catalogueGenre(album.recordset[0]),
             morceaux: morceaux.recordset
         });
 

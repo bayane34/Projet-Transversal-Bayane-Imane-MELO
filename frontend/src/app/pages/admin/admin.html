@@ -1,5 +1,13 @@
 <main>
   <h1>Administration</h1>
+  @if (stats['albums'] !== undefined) {
+    <figure class="catalogue-chart">
+      <figcaption>Composition du catalogue</figcaption>
+      @for (item of sections.slice(0, 4); track item.key) {
+        <div><span>{{ item.label }}</span><meter [attr.aria-label]="item.label" min="0" [max]="maximumCatalogue" [value]="stats[item.key] ?? 0"></meter><strong>{{ stats[item.key] }}</strong></div>
+      }
+    </figure>
+  }
   <nav aria-label="Rubriques d’administration">
     @for (item of sections; track item.key) {
       <button type="button" [disabled]="busy || musicBusy" [attr.aria-current]="item === section ? 'page' : null" (click)="select(item)">

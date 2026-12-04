@@ -1,3 +1,4 @@
+import { CoverFallback } from '../../components/cover-fallback';
 ﻿import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -9,7 +10,7 @@ import { AvisAlbum } from '../../components/avis-album/avis-album';
 
 @Component({
   selector: 'app-album-detail',
-  imports: [RouterLink, DatePipe, AvisAlbum],
+  imports: [CoverFallback, RouterLink, DatePipe, AvisAlbum],
   templateUrl: './album-detail.html',
   styleUrl: './album-detail.css'
 })

@@ -29,6 +29,9 @@ export class Admin {
   sections = sections;
   section = sections[0];
   stats: Partial<Record<string, number>> = {};
+  get maximumCatalogue() {
+    return Math.max(1, ...this.sections.slice(0, 4).map(s => this.stats[s.key] ?? 0));
+  }
   rows: Row[] = [];
   form: Record<string, string> | null = null;
   editId: Row[string] = null;

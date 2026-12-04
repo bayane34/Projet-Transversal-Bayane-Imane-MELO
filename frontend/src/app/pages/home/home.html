@@ -40,14 +40,14 @@
             <article class="music-card">
 
                 @if (album.pochette) {
-                    <img [src]="album.pochette"
+                    <img appCover [src]="album.pochette"
                          [alt]="album.titre_album"
                          loading="lazy">
                 } @else {
                     <div class="placeholder">♫</div>
                 }
 
-                <h3>{{ album.titre_album }}</h3>
+                <h3><a [routerLink]="['/albums', album.id_album]">{{ album.titre_album }}</a></h3>
                 <p>{{ album.nom_artiste }}</p>
 
             </article>
@@ -77,7 +77,7 @@
                     <div class="placeholder">♫</div>
                 }
 
-                <h3>{{ artiste.nom_artiste }}</h3>
+                <h3><a [routerLink]="['/artistes', artiste.id_artiste]">{{ artiste.nom_artiste }}</a></h3>
                 <p>{{ artiste.pays }}</p>
 
             </article>

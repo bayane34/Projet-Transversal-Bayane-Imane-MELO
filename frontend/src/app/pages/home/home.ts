@@ -1,3 +1,4 @@
+import { CoverFallback } from '../../components/cover-fallback';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api';
@@ -5,7 +6,7 @@ import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [CoverFallback, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

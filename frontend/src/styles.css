@@ -42,3 +42,15 @@ img {
     background: var(--primary);
     color: white;
 }
+:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 3px; }
+.catalogue-count { color: #dec3cb; margin: 1rem 0; }
+.more-results, .source-link { display: inline-block; margin-block: .75rem; }
+.more-results { background: #65192e; border: 1px solid #b4657c; border-radius: 2rem; color: white; padding: .65rem 1.15rem; }
+.source-link, .music-card h3 a:hover { color: #ffc2d2; text-decoration: underline; text-underline-offset: .2em; }
+.catalogue-chart { max-width: 46rem; background: linear-gradient(115deg,#341720,#191619); padding: clamp(1rem,3vw,2rem); margin-block: 1.5rem; border-radius: 1rem; }
+.catalogue-chart figcaption { font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem; }
+.catalogue-chart div { display: grid; grid-template-columns: 5rem minmax(0,1fr) 4ch; align-items: center; gap: .75rem; margin-block: .6rem; }
+.catalogue-chart meter { width: 100%; accent-color: #cb6380; }
+.catalogue-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
+.profil-intro, .banner-info, .album-infos { min-width: 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .vinyl { animation: none !important; } }

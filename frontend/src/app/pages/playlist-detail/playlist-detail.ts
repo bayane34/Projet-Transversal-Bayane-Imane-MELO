@@ -43,16 +43,19 @@ export class PlaylistDetail implements OnInit {
     this.auth.utilisateur()?.id_utilisateur
   );
 
+  limite = signal(50);
+  visibles = computed(() => this.morceauxDisponibles().slice(0, this.limite()));
+
   morceauxDisponibles = computed(() => {
 
     const recherche = this.recherche().toLowerCase().trim();
 
-    const ids = this.playlist()?.morceaux.map(
+    const ids = new Set(this.playlist()?.morceaux.map(
       m => m.id_morceau
-    ) ?? [];
+    ) ?? []);
 
     return this.catalogue().filter(m =>
-      !ids.includes(m.id_morceau) &&
+      !ids.has(m.id_morceau) &&
       (
         m.titre_morceau.toLowerCase().includes(recherche) ||
         m.nom_artiste.toLowerCase().includes(recherche)
