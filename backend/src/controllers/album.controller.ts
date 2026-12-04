@@ -1,13 +1,74 @@
-import { Router } from "express";
+import { Request, Response } from "express";
+import { pool } from "../config/database";
 
-import {
-    getAlbums,
-    getAlbumById
-} from "../controllers/album.controller";
+export const getAlbums = async (req: Request, res: Response) => {
+    try {
+        const result = await pool.request().query(`
+            SELECT Album.*, Artiste.nom_artiste, Genre.nom_genre
+            FROM Album
+            INNER JOIN Artiste
+                ON Album.id_artiste = Artiste.id_artiste
+            INNER JOIN Genre
+                ON Album.id_genre = Genre.id_genre
+            ORDER BY Album.titre_album
+        `);
 
-const router = Router();
+        res.json(result.recordset);
 
-router.get("/", getAlbums);
-router.get("/:id", getAlbumById);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Erreur lors de la récupération des albums"
+        });
+    }
+};
 
-export default router;
+export const getAlbumById = async (req: Request, res: Response) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
+            return res.status(400).json({
+                message: "Identifiant album invalide"
+            });
+        }
+
+        const album = await pool.request()
+            .input("id", id)
+            .query(`
+                SELECT Album.*, Artiste.nom_artiste, Genre.nom_genre
+                FROM Album
+                INNER JOIN Artiste
+                    ON Album.id_artiste = Artiste.id_artiste
+                INNER JOIN Genre
+                    ON Album.id_genre = Genre.id_genre
+                WHERE Album.id_album = @id
+            `);
+
+        if (album.recordset.length === 0) {
+            return res.status(404).json({
+                message: "Album introuvable"
+            });
+        }
+
+        const morceaux = await pool.request()
+            .input("id", id)
+            .query(`
+                SELECT *
+                FROM Morceau
+                WHERE id_album = @id
+                ORDER BY numero_piste, id_morceau
+            `);
+
+        return res.json({
+            ...album.recordset[0],
+            morceaux: morceaux.recordset
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Erreur lors de la récupération de l'album"
+        });
+    }
+};
