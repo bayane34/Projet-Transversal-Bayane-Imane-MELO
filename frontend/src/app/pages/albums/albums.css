@@ -248,3 +248,16 @@
   color: #C75B7A;
   text-decoration: underline;
 }
+
+.album-detail-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.album-card:focus-within {
+  outline: 2px solid #ffc2d2;
+  outline-offset: 3px;
+}
