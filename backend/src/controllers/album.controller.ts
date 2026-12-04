@@ -1,24 +1,13 @@
-import { Request, Response } from "express";
-import { pool } from "../config/database";
+import { Router } from "express";
 
-export const getAlbums = async (req: Request, res: Response) => {
-    try {
-        const result = await pool.request().query(`
-            SELECT Album.*, Artiste.nom_artiste, Genre.nom_genre
-            FROM Album
-            INNER JOIN Artiste
-                ON Album.id_artiste = Artiste.id_artiste
-            INNER JOIN Genre
-                ON Album.id_genre = Genre.id_genre
-            ORDER BY Album.titre_album
-        `);
+import {
+    getAlbums,
+    getAlbumById
+} from "../controllers/album.controller";
 
-        res.json(result.recordset);
+const router = Router();
 
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            message: "Erreur lors de la récupération des albums"
-        });
-    }
-};
+router.get("/", getAlbums);
+router.get("/:id", getAlbumById);
+
+export default router;
