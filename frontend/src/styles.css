@@ -54,3 +54,8 @@ img {
 .catalogue-chart strong { text-align: right; font-variant-numeric: tabular-nums; }
 .profil-intro, .banner-info, .album-infos { min-width: 0; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .vinyl { animation: none !important; } }
+
+.rap-tracks { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .75rem; }
+.rap-tracks a { display: grid; gap: .4rem; padding: 1rem 1.25rem; background: #23181c; border-left: 3px solid #ae4967; border-radius: .25rem; }
+.rap-tracks a:hover { background: #3a202a; }
+.rap-tracks span { color: #dec3cb; font-size: .9rem; }

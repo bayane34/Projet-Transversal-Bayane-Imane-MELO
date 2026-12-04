@@ -1,17 +1,15 @@
 <section class="hero">
     <div class="hero-content">
 
-        <span class="eyebrow">Votre univers musical</span>
+        <span class="eyebrow">La sélection MELO</span>
 
         <h1>
-            EXPLORE.<br>
-            DISCOVER.<br>
-            <span>SHARE.</span>
+            RAP<br>
+            <span>FRANÇAIS.</span>
         </h1>
 
         <p>
-            Découvrez de nouveaux artistes, explorez leurs albums
-            et partagez votre passion pour la musique.
+            De PNL à Ninho, de Marseille à Bruxelles. Retrouve les albums, les tracklists et les titres à mettre dans tes playlists.
         </p>
 
         <a routerLink="/albums" class="btn-primary">
@@ -27,10 +25,24 @@
     <p class="error">{{ erreur() }}</p>
 }
 
+@if (titres().length) {
+<section class="catalogue">
+    <div class="section-header"><h2>Les sons à retrouver</h2><a routerLink="/morceaux">Tous les titres →</a></div>
+    <div class="rap-tracks">
+        @for (titre of titres(); track titre.id_morceau) {
+            <a [routerLink]="['/albums', titre.id_album]">
+                <strong>{{ titre.titre_morceau }}</strong>
+                <span>{{ titre.nom_artiste }} · {{ titre.titre_album }}</span>
+            </a>
+        }
+    </div>
+</section>
+}
+
 <section class="catalogue">
 
     <div class="section-header">
-        <h2>Albums à découvrir</h2>
+        <h2>Quatre albums de rap à explorer</h2>
         <a routerLink="/albums">Tout voir →</a>
     </div>
 
@@ -60,7 +72,7 @@
 <section class="catalogue">
 
     <div class="section-header">
-        <h2>Artistes à découvrir</h2>
+        <h2>Rappeurs à la une</h2>
         <a routerLink="/artistes">Tout voir →</a>
     </div>
 
