@@ -6,7 +6,7 @@ import { FavorisService } from '../../services/favoris';
   selector: 'app-favoris-morceaux',
   imports: [RouterLink],
   templateUrl: './favoris-morceaux.html',
-  styleUrls: ['../favoris-albums/favoris-albums.css', '../morceaux/morceaux.css', './favoris-morceaux.css']
+  styleUrls: ['../favoris-albums/favoris-albums.css', '../morceaux/selection-playlist.css', '../morceaux/morceaux.css', './favoris-morceaux.css']
 })
 export class FavorisMorceaux implements OnInit {
 

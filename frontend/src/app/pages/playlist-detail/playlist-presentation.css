@@ -1,0 +1,131 @@
+/* ==============================
+   BANNIÈRE DE LA PLAYLIST
+============================== */
+
+.playlist-banner {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    background: linear-gradient(135deg, #50172a, #202020);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.banner-cover {
+    width: 200px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #801d38, #181818);
+    border-radius: 10px;
+    color: #e6a3b6;
+    font-size: 90px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.banner-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.banner-info h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 800;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.banner-info h1 span {
+    color: #c65a79;
+}
+
+.banner-info p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.banner-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.banner-meta strong {
+    color: white;
+}
+
+/* ==============================
+   CATALOGUE DES MORCEAUX
+============================== */
+
+.catalogue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.catalogue h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.catalogue input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: white;
+    font: inherit;
+    margin-bottom: 20px;
+}
+
+.catalogue input:focus {
+    outline: 1px solid #c65a79;
+}
+
+.catalogue-list {
+    max-height: 350px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #801d38 #202020;
+}
+
+.catalogue-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.catalogue-row:last-child {
+    border-bottom: none;
+}
+
+.catalogue-row h3 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.catalogue-row p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.catalogue-row button {
+    flex-shrink: 0;
+}

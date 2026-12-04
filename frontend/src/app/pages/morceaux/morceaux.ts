@@ -9,7 +9,7 @@ import { PlaylistService, Playlist } from '../../services/playlist';
   selector: 'app-morceaux',
   imports: [],
   templateUrl: './morceaux.html',
-  styleUrl: './morceaux.css'
+  styleUrls: ['./selection-playlist.css', './morceaux.css']
 })
 export class Morceaux implements OnInit {
 
