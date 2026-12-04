@@ -253,5 +253,270 @@
   "type": "Group",
   "begin": "1980-04-05",
   "beginArea": "Athens"
+ },
+ "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1": {
+  "type": "Person",
+  "begin": "1996-04-02",
+  "beginArea": "Longjumeau"
+ },
+ "da04991d-8e8a-43be-9892-1e6342a77410": {
+  "type": "Group",
+  "begin": "2015",
+  "beginArea": "Corbeil-Essonnes"
+ },
+ "785c0e9c-89f6-4bf4-8296-443a46632d62": {
+  "type": "Person",
+  "begin": "1976-12-09",
+  "beginArea": "Boulogne-Billancourt"
+ },
+ "71ff695e-896a-4043-aea4-93eadde08d09": {
+  "type": "Person",
+  "begin": "1992-05-10",
+  "beginArea": "Kinshasa"
+ },
+ "070a4a70-705b-41ba-a30a-cac559c781f8": {
+  "type": "Person",
+  "begin": "1993-04-06",
+  "beginArea": "Marseille"
+ },
+ "d721866d-5640-44ee-87f7-23dd062abd8a": {
+  "type": "Person",
+  "begin": "1990-04-03",
+  "beginArea": "La Trinité"
+ },
+ "e369e789-6f07-4ce8-a70f-e136bc57bf3b": {
+  "type": "Person",
+  "begin": "1994-04-06",
+  "beginArea": "Villeneuve-Saint-Georges"
+ },
+ "8e6c44df-06fc-4852-83d0-ef0efed6630a": {
+  "type": "Person",
+  "begin": "1990-01-14",
+  "beginArea": "Marseille"
+ },
+ "dae7d996-38fe-4578-bf75-1e2510f522bb": {
+  "type": "Person",
+  "begin": "1994-08-05",
+  "beginArea": "Châteauroux"
+ },
+ "2bd0c272-dd22-4395-8381-18fa2fa59f1e": {
+  "type": "Person",
+  "begin": "1999-12-04",
+  "beginArea": "Bondy"
+ },
+ "6fcc034a-f0a7-4084-a205-b6622ff9cfd0": {
+  "type": "Person",
+  "begin": "1994-01-30",
+  "beginArea": "Melun"
+ },
+ "ee5acbd5-d291-4fe1-a06a-88060b131b77": {
+  "type": "Person",
+  "begin": "1995-11-28",
+  "beginArea": "Meudon"
+ },
+ "81920682-bb79-4b62-afa8-fe8dece0227c": {
+  "type": "Person",
+  "begin": "1980-01-30",
+  "beginArea": "Abidjan"
+ },
+ "6a2244c9-3122-454e-b83d-b23e2968884e": {
+  "type": "Person",
+  "begin": "1994-08-01",
+  "beginArea": "Laeken"
+ },
+ "b04c952c-16c4-41ad-bd62-ace5047cdf6e": {
+  "type": "Person",
+  "begin": "1993-03-12",
+  "beginArea": "Toulouse"
+ },
+ "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979": {
+  "type": "Person",
+  "begin": "1993-11-30",
+  "beginArea": "Cameroon"
+ },
+ "d6f204c1-ea79-4ad0-bac3-862faad14130": {
+  "type": "Person",
+  "begin": "1992-10-28",
+  "beginArea": "Vierzon"
+ },
+ "5386511f-b7bd-4058-9b5e-2c5dc426e1c9": {
+  "type": "Person",
+  "begin": "1991-12-04",
+  "beginArea": "Paris"
+ },
+ "062ab94e-b7a5-47a9-b3f4-cc1750c3f859": {
+  "type": "Person",
+  "begin": "1992-07-15",
+  "beginArea": "Aulnay-sous-Bois"
+ },
+ "e52815f0-0db9-49b2-acb7-1af6b2dfa936": {
+  "type": "Person",
+  "begin": "1979-01-14",
+  "beginArea": "Marseille"
+ },
+ "129249d7-4521-4b1e-b48d-88e21b8eeca5": {
+  "type": "Group",
+  "begin": "2002",
+  "beginArea": "Paris"
+ },
+ "cf33388f-96db-4f15-83eb-f5faacbf8f99": {
+  "type": "Person",
+  "begin": "1977-12-28",
+  "beginArea": "Les Abymes"
+ },
+ "f4a92aac-995b-47ab-80a5-33218a3e7823": {
+  "type": "Person",
+  "begin": "1977-12-15",
+  "beginArea": "Antananarivo"
+ },
+ "10df38da-1292-4881-bd96-c6dfead3934b": {
+  "type": "Person",
+  "begin": "1985-04-29",
+  "beginArea": "Paris"
+ },
+ "68c0d5e5-c550-4232-b6b0-8eb35404fe16": {
+  "type": "Person",
+  "begin": "1986-07-21",
+  "beginArea": "Saint-Denis"
+ },
+ "52315221-8b06-4fb1-bfd3-16057aa4f9e1": {
+  "type": "Person",
+  "begin": "2000-04-03",
+  "beginArea": "Saint-Denis"
+ },
+ "ce155ad5-afc8-4398-bf38-c99f02cd0814": {
+  "type": "Person",
+  "begin": "1986-02-15",
+  "beginArea": "Marseille"
+ },
+ "ee3f3f84-e95f-4381-83b7-8165c022d760": {
+  "type": "Person",
+  "begin": "1990-11-28",
+  "beginArea": "Roubaix"
+ },
+ "55304866-1b79-4365-a6b1-961c95e9fc57": {
+  "type": "Person",
+  "begin": "1997-04-15",
+  "beginArea": "Paris"
+ },
+ "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a": {
+  "type": "Person",
+  "begin": "1997-11-27",
+  "beginArea": "Paris"
+ },
+ "74def643-c770-470d-a0b5-21c0fa60069e": {
+  "type": "Person",
+  "begin": "1995-01-10",
+  "beginArea": "Villepinte"
+ },
+ "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680": {
+  "type": "Person",
+  "begin": "1989-07-02",
+  "beginArea": "Paris"
+ },
+ "c715bbba-fe0f-4cb1-be89-40aa8d2117f9": {
+  "type": "Person",
+  "begin": "1992-06-06",
+  "beginArea": "Les Lilas"
+ },
+ "9ff87295-bdfc-46fc-b605-456cc39d84ca": {
+  "type": "Person",
+  "begin": "1982-07-25",
+  "beginArea": "Marseille"
+ },
+ "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5": {
+  "type": "Person",
+  "begin": "1978-06-21",
+  "beginArea": "Paris"
+ },
+ "6fabf3aa-1822-49f2-b6c7-57560464696f": {
+  "type": "Person",
+  "begin": "1979-04-29",
+  "beginArea": "Kinshasa"
+ },
+ "faf5d956-ba11-4e01-9634-2f1c9ec92df5": {
+  "type": "Person",
+  "begin": "1974-08-03",
+  "beginArea": "Ségou"
+ },
+ "daba3096-88f2-4322-9b00-10938b0220b8": {
+  "type": "Person",
+  "begin": "1978-03-22",
+  "beginArea": "Amiens"
+ },
+ "4020ea18-d886-483c-910f-a0e7e039c097": {
+  "type": "Person",
+  "begin": "1993-01-21",
+  "beginArea": "Les Lilas"
+ },
+ "79303c16-e15f-44aa-98e6-8745741f5793": {
+  "type": "Person",
+  "begin": "1980-10-27",
+  "beginArea": "Pontoise"
+ },
+ "fa2455c9-2b67-4143-a660-b6be70f6046f": {
+  "type": "Person",
+  "begin": "1981-04-20",
+  "beginArea": "Goutte d'Or"
+ },
+ "4544414e-96cb-404a-a674-eccf4bf35a6c": {
+  "type": "Person",
+  "begin": "1979-05-19",
+  "beginArea": "Deuil-la-Barre"
+ },
+ "372176dc-1588-4f9b-922f-fbe04f6e7fea": {
+  "type": "Person",
+  "begin": "1987-09-18",
+  "beginArea": "Paris"
+ },
+ "023d37f7-4350-4bdb-863c-92af6bacbac7": {
+  "type": "Person",
+  "begin": "1980-06-26",
+  "beginArea": "Paris"
+ },
+ "789edc91-6362-4e92-b8db-cd6b5456b176": {
+  "type": "Person",
+  "begin": "1981-03-14",
+  "beginArea": "Clamart"
+ },
+ "201ac6bb-c268-4e9d-9390-5305512d5ee2": {
+  "type": "Group",
+  "begin": "1992",
+  "beginArea": "Sarcelles"
+ },
+ "3d0e05e9-c1aa-4d57-a8e6-cb6ab5b6d930": {
+  "type": "Group",
+  "begin": "1995",
+  "beginArea": "Paris"
+ },
+ "f4824366-d97b-4929-a970-a94845306f4a": {
+  "type": "Group",
+  "begin": "2005",
+  "beginArea": "Toulouse"
+ },
+ "38923a6b-1c6d-4e81-9a41-0323b6ce4339": {
+  "type": "Group",
+  "begin": "2008",
+  "beginArea": null
+ },
+ "998f1ece-a2b0-47d2-93df-17553430ab73": {
+  "type": "Person",
+  "begin": "1981-12-25",
+  "beginArea": "Trappes"
+ },
+ "32dc3f24-253c-47ef-9f7c-157f8442f4a6": {
+  "type": "Group",
+  "begin": null,
+  "beginArea": null
+ },
+ "a661f3c4-4c38-4ec1-93a9-4fec5b16577e": {
+  "type": "Person",
+  "begin": "1983-09-15",
+  "beginArea": "Sète"
+ },
+ "55808e24-5150-4abd-b86b-7c3d7a080da3": {
+  "type": "Person",
+  "begin": "1968-09-17",
+  "beginArea": "Marseille"
  }
 }

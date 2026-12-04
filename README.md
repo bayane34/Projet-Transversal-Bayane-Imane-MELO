@@ -53,7 +53,7 @@ Depuis `frontend`, lancer `npm run build`. En mode production, servir le dossier
 
 ## Catalogue pour la démonstration
 
-Le jeu local versionné contient 51 artistes, 151 éditions officielles et 1 832 pistes. Les fichiers JSON dans `database` permettent de reconstruire le catalogue hors ligne. Les fichiers audio ne sont pas inclus. Pour une base MELO existante, depuis `backend` avec sa configuration habituelle :
+Le catalogue public est consacré au rap français et francophone. Son instantané MusicBrainz comprend **56 artistes, 160 éditions et 2 657 pistes**. La base locale vérifiée, qui inclut les entrées de démonstration antérieures, affiche **56 artistes, 161 albums et 2 659 morceaux** dans cette sélection. La sélection est définie dans `frontend/src/app/rap-fr.json` et ses éditions MusicBrainz sont conservées dans `database/rap-fr.json`. Le fonds musical antérieur reste accessible depuis les favoris, les playlists existantes et les liens directs. Les fichiers JSON dans `database` permettent de reconstruire le catalogue hors ligne. Les fichiers audio ne sont pas inclus. Pour une base MELO existante, depuis `backend` avec sa configuration habituelle :
 
 ```powershell
 npm run build
@@ -63,18 +63,19 @@ npm start
 
 Dans un deuxième terminal, depuis `frontend`, lancer `npm start` puis ouvrir http://localhost:4200. Sur un nouveau poste, exécuter `npm ci` dans chaque dossier et préparer SQL Server avec le schéma indiqué plus haut. Une base déjà initialisée nécessite uniquement l’import. La commande affiche les ajouts validés et les totaux de la base. Un second passage du même instantané ajoute zéro ligne.
 
-L’import utilise une transaction SQL Server, un verrou applicatif et des index uniques sur les identifiants MusicBrainz. Il complète uniquement les colonnes de provenance vides des lignes importées. Un artiste local homonyme unique peut recevoir des albums. Une correspondance ambiguë ou un album déjà présent du même artiste est ignoré. Les pistes sont créées avec leur nouvelle édition, dans l’ordre des supports. Les préférences, comptes, avis et playlists restent attachés à leurs identifiants. Le pays est celui associé à l’artiste par MusicBrainz. Une date partielle garde sa précision dans la fiche. Les champs biographiques et photographiques dépendent des contributions locales.
+L’import utilise une transaction SQL Server, un verrou applicatif et des index uniques sur les identifiants MusicBrainz. Il complète uniquement les colonnes de provenance vides des lignes importées. Un artiste local homonyme unique peut recevoir des albums. Une correspondance ambiguë est ignorée. Une édition locale vide peut recevoir ses titres si artiste, titre et composantes connues de la date concordent sans ambiguïté. Les pistes sont créées avec leur nouvelle édition, dans l’ordre des supports. Les préférences, comptes, avis et playlists restent attachés à leurs identifiants. Le pays est celui associé à l’artiste par MusicBrainz. Une date partielle garde sa précision dans la fiche. Les champs biographiques et photographiques dépendent des contributions locales.
 
 ### Sources et droits
 
 Les identifiants des artistes, éditions, groupes de parution et pistes permettent de retracer la sélection. Les noms, lieux, dates, titres et durées proviennent des données principales de MusicBrainz (CC0). Les étiquettes de genre de `database/genres.json` proviennent des contributions des utilisateurs de MusicBrainz. Cette sélection dérivée est distribuée sous CC BY-NC-SA 3.0. Pour chaque groupe de parution, le collecteur retient le genre ayant le plus de votes positifs. Les genres édités dans MELO sont prioritaires. [Licences MusicBrainz](https://musicbrainz.org/doc/About/Data_License) · [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)
 
-Pour 127 éditions, MusicBrainz signale une couverture avant dans Cover Art Archive. MELO référence la miniature distante par identifiant d’édition. Les images restent soumises aux droits de leurs titulaires. Les écrans du catalogue disposent d’un visuel générique local en cas d’indisponibilité. [Cover Art Archive](https://coverartarchive.org/)
+Lorsque MusicBrainz signale une couverture avant dans Cover Art Archive, sa miniature est proposée dans le catalogue. MELO référence la miniature distante par identifiant d’édition. Les images restent soumises aux droits de leurs titulaires. Les écrans du catalogue disposent d’un visuel générique local en cas d’indisponibilité. [Cover Art Archive](https://coverartarchive.org/)
 
 Pour reprendre la collecte depuis la racine, exécuter successivement les commandes ci-dessous. Les scripts réutilisent leurs sauvegardes. Une requête à la fois, avec au moins 1,15 seconde entre les départs et temporisation en cas de surcharge. [Règles de débit MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting)
 
 ```powershell
 python -B database/collect.py
+python -B database/collect_rap.py
 python -B database/collect_genres.py
 python -B database/collect_artists.py
 ```

@@ -21,6 +21,8 @@ test('parcours catalogue, compte, favoris, avis, playlist et administration', as
     await pool.connect();
     const schema = fs.readFileSync('../database/schema.sql', 'utf8').split(/^GO\s*$/im);
     for (const batch of schema.slice(1).filter(part => part.trim())) await pool.request().batch(batch);
+    const seed = fs.readFileSync('../database/seed.sql', 'utf8').split(/^GO\s*$/im);
+    for (const batch of seed.slice(1).filter(part => part.trim())) await pool.request().batch(batch);
     function importSnapshot() {
       const output = execFileSync(process.execPath, ['dist/import-catalogue.js'], { encoding: 'utf8' });
       return JSON.parse(output.trim().split('\n').at(-1));
@@ -40,7 +42,14 @@ test('parcours catalogue, compte, favoris, avis, playlist et administration', as
       return response.json();
     }
     const albums = await api('albums', 200);
-    const album = await api('albums/' + albums[0].id_album, 200);
+    const ipseite = albums.filter(row => row.nom_artiste === 'Damso' && row.titre_album === 'Ipséité');
+    assert.equal(ipseite.length, 1);
+    const legacy = await api('albums/' + ipseite[0].id_album, 200);
+    assert.ok(legacy.morceaux.some(row => row.titre_morceau === 'Mosaïque solitaire'));
+    const destin = albums.find(row => row.nom_artiste === 'Ninho' && row.titre_album === 'Destin');
+    assert.ok(destin, 'Destin figure au catalogue');
+    const album = await api('albums/' + destin.id_album, 200);
+    assert.ok(album.morceaux.some(row => row.titre_morceau === "La vie qu'on mène"));
     const track = album.morceaux[0].id_morceau;
     assert.ok((await api('artistes/' + album.id_artiste, 200)).albums.length);
     await api('admin/stats', 401);

@@ -4,7 +4,12 @@ import sql from 'mssql';
 import { pool } from './config/database';
 
 async function run() {
-  const snapshot = readFileSync(resolve(__dirname, '../../database/musicbrainz.json'), 'utf8');
+  const artists = new Map<string, { id: string }>();
+  for (const file of ['musicbrainz.json', 'rap-fr.json']) {
+    const rows = JSON.parse(readFileSync(resolve(__dirname, '../../database', file), 'utf8'));
+    for (const artist of rows) artists.set(artist.id, artist);
+  }
+  const snapshot = JSON.stringify([...artists.values()]);
   const genres = readFileSync(resolve(__dirname, '../../database/genres.json'), 'utf8');
   const details = readFileSync(resolve(__dirname, '../../database/artists.json'), 'utf8');
   const batches = readFileSync(resolve(__dirname, '../../database/import.sql'), 'utf8').split(/^GO\s*$/im);

@@ -1,11 +1,11 @@
 """Archive community genre assignments separately from CC0 release metadata."""
 import json
-from collect import OUT, fetch
+from collect import OUT, fetch, snapshots
 
 GENRES = OUT.with_name("genres.json")
 if __name__ == "__main__":
     genres = json.loads(GENRES.read_text(encoding="utf-8")) if GENRES.exists() else {}
-    for artist in json.loads(OUT.read_text(encoding="utf-8")):
+    for artist in snapshots():
         wanted = {r["group"] for r in artist["albums"]}
         if wanted.issubset(genres):
             continue

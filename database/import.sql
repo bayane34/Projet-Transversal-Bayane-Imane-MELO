@@ -50,6 +50,18 @@ WHERE g.nom_genre=N'Non renseigné' AND NOT EXISTS
     (SELECT 1 FROM dbo.Album a WHERE a.mbid=r.mbid OR (a.id_artiste=r.id_artiste AND a.titre_album=r.title));
 SET @albums=@@ROWCOUNT;
 
+-- Complete an empty legacy edition only when artist, title and known date components agree.
+UPDATE a SET mbid=r.mbid
+OUTPUT inserted.id_album, inserted.mbid INTO @added
+FROM dbo.Album a JOIN #releases r ON a.id_artiste=r.id_artiste AND a.titre_album=r.title
+    AND LEN(r.released) IN (4,7,10)
+    AND LEFT(CONVERT(char(10),a.date_sortie,23),LEN(r.released))=r.released
+WHERE a.mbid IS NULL
+  AND NOT EXISTS (SELECT 1 FROM dbo.Morceau m WHERE m.id_album=a.id_album)
+  AND NOT EXISTS (SELECT 1 FROM dbo.Album b WHERE b.mbid=r.mbid)
+  AND (SELECT COUNT(*) FROM dbo.Album b WHERE b.id_artiste=a.id_artiste AND b.titre_album=a.titre_album)=1
+  AND (SELECT COUNT(*) FROM #releases b WHERE b.id_artiste=r.id_artiste AND b.title=r.title)=1;
+
 -- Source-only columns stay separate from editable genre and date fields.
 UPDATE a SET genre_musicbrainz=COALESCE(a.genre_musicbrainz,g.value),
              date_musicbrainz=COALESCE(a.date_musicbrainz,r.released)

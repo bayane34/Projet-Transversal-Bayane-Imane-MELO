@@ -25,9 +25,18 @@ def fetch(path, **params):
             delay = getattr(err, "headers", {}).get("Retry-After", "0")
             time.sleep(max(int(delay) if delay.isdigit() else 60, 2 ** attempt))
 
-def collect(name):
-    artists = fetch("artist/", query='artist:"' + name + '"', limit=10)["artists"]
-    artist = next((a for a in artists if a["name"].casefold() == name.casefold()), None)
+def snapshots():
+    for path in (OUT, OUT.with_name("rap-fr.json")):
+        if path.exists():
+            yield from json.loads(path.read_text(encoding="utf-8"))
+
+def collect(name, countries=None):
+    query = 'artist:"' + name + '"'
+    if countries:
+        query += ' AND (' + ' OR '.join('country:' + country for country in countries) + ')'
+    artists = fetch("artist/", query=query, limit=10)["artists"]
+    artist = next((a for a in artists if a["name"].casefold() == name.casefold()
+                   and (not countries or a.get("country") in countries)), None)
     if not artist:
         return
     groups = fetch("release-group/", artist=artist["id"], type="album", limit=100)["release-groups"]

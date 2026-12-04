@@ -1,11 +1,11 @@
 """Archive factual artist details supplied by MusicBrainz."""
 import json
-from collect import OUT, fetch
+from collect import OUT, fetch, snapshots
 
 DETAILS = OUT.with_name("artists.json")
 if __name__ == "__main__":
     details = json.loads(DETAILS.read_text(encoding="utf-8")) if DETAILS.exists() else {}
-    for artist in json.loads(OUT.read_text(encoding="utf-8")):
+    for artist in snapshots():
         key = artist["id"]
         if key in details:
             continue
