@@ -13,7 +13,7 @@ import {
   selector: 'app-playlists-publiques',
   imports: [RouterLink],
   templateUrl: './playlists-publiques.html',
-  styleUrl: './playlists-publiques.css'
+  styleUrls: ['../favoris-albums/favoris-albums.css', '../playlists/playlists.css', './playlists-publiques.css']
 })
 export class PlaylistsPubliques implements OnInit {
 

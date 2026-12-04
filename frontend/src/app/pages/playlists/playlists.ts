@@ -12,7 +12,7 @@ import {
   selector: 'app-playlists',
   imports: [FormsModule, RouterLink],
   templateUrl: './playlists.html',
-  styleUrl: './playlists.css'
+  styleUrls: ['../favoris-albums/favoris-albums.css', './playlists.css']
 })
 export class Playlists implements OnInit {
 

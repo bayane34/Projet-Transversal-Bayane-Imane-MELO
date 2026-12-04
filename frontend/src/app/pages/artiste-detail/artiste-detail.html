@@ -61,7 +61,7 @@
 
         @for (album of artiste().albums; track album.id_album) {
 
-          <article class="album-card">
+          <a class="album-card" [routerLink]="['/albums', album.id_album]">
 
             @if (album.pochette) {
               <img
@@ -80,7 +80,7 @@
                 : 'Date inconnue' }}
             </p>
 
-          </article>
+          </a>
 
         } @empty {
           <p>Aucun album disponible.</p>
@@ -91,4 +91,3 @@
   }
 
 </section>
-

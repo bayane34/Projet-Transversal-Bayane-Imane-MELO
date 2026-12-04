@@ -31,9 +31,13 @@
             Morceaux
         </a>
 
+        <a routerLink="/playlists-publiques" routerLinkActive="active">Playlists publiques</a>
         <div class="auth">
 
             @if (auth.estConnecte()) {
+                @if (auth.estAdmin()) {
+                    <a routerLink="/administration" routerLinkActive="active">Administration</a>
+                }
 
                 <a routerLink="/profil"
    routerLinkActive="active"

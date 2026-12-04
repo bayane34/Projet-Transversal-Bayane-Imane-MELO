@@ -238,3 +238,13 @@
         font-size: 21px;
     }
 }
+.album-detail-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.album-detail-link:hover {
+  color: #C75B7A;
+  text-decoration: underline;
+}

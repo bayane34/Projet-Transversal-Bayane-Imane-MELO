@@ -16,12 +16,12 @@ import {
 
 const router = Router();
 
-router.use(authenticate);
-
-router.get('/mes-playlists', getMesPlaylists);
 router.get('/publiques', getPlaylistsPubliques);
-router.get('/:id', getPlaylist);
 
+router.get('/mes-playlists', authenticate, getMesPlaylists);
+router.get('/:id', (req, res, next) => req.headers.authorization ? authenticate(req, res, next) : next(), getPlaylist);
+
+router.use(authenticate);
 router.post('/', createPlaylist);
 router.put('/:id', updatePlaylist);
 router.delete('/:id', deletePlaylist);

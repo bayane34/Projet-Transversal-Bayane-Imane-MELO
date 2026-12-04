@@ -1,0 +1,74 @@
+<main>
+  <h1>Administration</h1>
+  <nav aria-label="Rubriques d’administration">
+    @for (item of sections; track item.key) {
+      <button type="button" [disabled]="busy || musicBusy" [attr.aria-current]="item === section ? 'page' : null" (click)="select(item)">
+        {{ item.label }} · {{ stats[item.key] ?? '–' }}
+      </button>
+    }
+  </nav>
+
+  <h2>{{ section.label }}</h2>
+  @if (error) { <p role="alert">{{ error }}</p> }
+  @if (busy) { <p role="status">Chargement…</p> }
+  @if (section.fields.length) {
+    <button type="button" [disabled]="busy" (click)="open()">Ajouter</button>
+  }
+  @if (section.key === 'artistes') {
+    <form (ngSubmit)="searchMusicBrainz()">
+      <label>Rechercher un artiste dans MusicBrainz
+        <input name="musicQuery" [(ngModel)]="musicQuery" minlength="2" maxlength="100" required>
+      </label>
+      <button type="submit" [disabled]="musicBusy || busy || musicQuery.trim().length < 2">Rechercher</button>
+    </form>
+    @if (musicBusy) { <p role="status">Recherche en cours…</p> }
+    @if (musicSearched && !musicResults.length) { <p>Aucun artiste trouvé.</p> }
+    @for (artist of musicResults; track artist.id) {
+      <p><button type="button" [disabled]="busy" (click)="chooseArtist(artist)">Préremplir {{ artist.nom_artiste }}</button>
+        {{ artist.pays }} {{ artist.precision }}</p>
+    }
+  }
+  @if (form; as values) {
+    <form (ngSubmit)="save()">
+      @for (field of section.fields; track field) {
+        <label>{{ field.replaceAll('_', ' ') }}
+          <input [name]="field" [type]="field === 'date_sortie' ? 'date' : 'text'" [(ngModel)]="values[field]">
+        </label>
+      }
+      <button type="submit" [disabled]="busy">Enregistrer</button>
+      <button type="button" [disabled]="busy" (click)="form = null">Annuler</button>
+    </form>
+  }
+
+  <ul>
+    @for (row of rows; track row[section.id]) {
+      <li>
+        <div>
+          <strong>#{{ row[section.id] }} · {{ label(row) }}</strong>
+          @if (section.key === 'avis') {
+            <p>Album #{{ row['id_album'] }} · {{ row['note'] }}/5 · {{ row['commentaire'] }}</p>
+          }
+          @if (section.key === 'utilisateurs') {
+            <p>{{ row['email'] }} · {{ row['role'] }}</p>
+          }
+        </div>
+        <div>
+          @if (section.fields.length) {
+            <button type="button" [disabled]="busy" (click)="open(row)">Modifier</button>
+          }
+          @if (confirmId === row[section.id]) {
+            <button type="button" [disabled]="busy" (click)="remove(row[section.id])">Confirmer la suppression</button>
+            <button type="button" [disabled]="busy" (click)="confirmId = null">Annuler</button>
+          } @else {
+            <button type="button" [disabled]="busy" (click)="confirmId = row[section.id]">Supprimer</button>
+          }
+        </div>
+      </li>
+    } @empty {
+      @if (!busy && !error) { <li>Aucun résultat sur cette page.</li> }
+    }
+  </ul>
+  <button type="button" [disabled]="busy || page === 1" (click)="page = page - 1; load()">Précédente</button>
+  <span> Page {{ page }} </span>
+  <button type="button" [disabled]="busy || rows.length < 50" (click)="page = page + 1; load()">Suivante</button>
+</main>

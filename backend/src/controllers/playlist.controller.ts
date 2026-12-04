@@ -109,7 +109,7 @@ export async function getPlaylist(
   try {
     const playlist = await pool.request()
       .input('id', sql.Int, id)
-      .input('user', sql.Int, req.utilisateur!.id_utilisateur)
+      .input('user', sql.Int, req.utilisateur?.id_utilisateur ?? null)
       .query(`
         SELECT Playlist.*, Utilisateur.pseudo
         FROM Playlist

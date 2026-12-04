@@ -10,6 +10,8 @@ import favorisRoutes from './routes/favoris.routes';
 import avisRoutes from './routes/avis.routes';
 import playlistRoutes from './routes/playlist.routes';
 
+import adminRoutes from './routes/admin.routes';
+
 dotenv.config();
 
 const app = express();
@@ -20,6 +22,7 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.use('/api/admin', adminRoutes);
 app.use("/api/artistes", artisteRoutes);
 
 app.use("/api/albums", albumRoutes);

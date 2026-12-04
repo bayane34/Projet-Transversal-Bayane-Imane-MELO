@@ -1,12 +1,12 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+﻿import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ApiService } from '../../services/api';
 import { FavorisService } from '../../services/favoris';
 import { AuthService } from '../../services/auth';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-albums',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './albums.html',
   styleUrl: './albums.css'
 })

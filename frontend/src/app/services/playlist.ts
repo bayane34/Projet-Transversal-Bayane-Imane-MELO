@@ -57,15 +57,14 @@ export class PlaylistService {
 
   getPlaylistsPubliques() {
     return this.http.get<Playlist[]>(
-      `${this.apiUrl}/publiques`,
-      { headers: this.headers() }
+      `${this.apiUrl}/publiques`
     );
   }
 
   getPlaylist(id: number) {
     return this.http.get<PlaylistDetail>(
       `${this.apiUrl}/${id}`,
-      { headers: this.headers() }
+      this.auth.getToken() ? { headers: this.headers() } : {}
     );
   }
 

@@ -17,7 +17,7 @@ import { ApiService } from '../../services/api';
   selector: 'app-playlist-detail',
   imports: [RouterLink, FormsModule],
   templateUrl: './playlist-detail.html',
-  styleUrl: './playlist-detail.css'
+  styleUrls: ['../favoris-albums/favoris-albums.css', '../playlists/playlists.css', './playlist-detail.css']
 })
 export class PlaylistDetail implements OnInit {
 
