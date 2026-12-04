@@ -1,0 +1,241 @@
+﻿<section class="album-detail">
+
+  <a routerLink="/albums" class="retour">
+    ← Retour aux albums
+  </a>
+
+  @if (chargement()) {
+
+    <p class="message">Chargement de l'album...</p>
+
+  } @else if (erreur()) {
+
+    <p class="message erreur">{{ erreur() }}</p>
+
+  } @else if (album(); as a) {
+
+    <div class="album-header">
+
+      @if (a.pochette) {
+        <img
+          class="pochette"
+          [src]="a.pochette"
+          [alt]="a.titre_album">
+      } @else {
+        <div class="pochette-placeholder">♫</div>
+      }
+
+      <div class="album-infos">
+
+        <span class="categorie">ALBUM</span>
+
+        <h1>{{ a.titre_album }}</h1>
+
+        <a
+          class="artiste-link"
+          [routerLink]="['/artistes', a.id_artiste]">
+          {{ a.nom_artiste }}
+        </a>
+
+        <p class="metadata">
+          {{ a.nom_genre || 'Genre inconnu' }}
+          ·
+          {{ a.date_sortie
+            ? (a.date_sortie | date:'dd/MM/yyyy':'UTC')
+            : 'Date inconnue' }}
+        </p>
+
+        <p>{{ a.morceaux.length }} morceau(x)</p>
+
+        <button
+          type="button"
+          class="btn-album-favori"
+          [class.favori-actif]="estAlbumFavori(a.id_album)"
+          [attr.aria-pressed]="estAlbumFavori(a.id_album)"
+          [disabled]="favorisEnCours().includes('album-' + a.id_album)"
+          (click)="toggleFavori(a.id_album, 'album')">
+
+          {{ estAlbumFavori(a.id_album)
+            ? '♥ Retirer des favoris'
+            : '♡ Ajouter aux favoris' }}
+
+        </button>
+
+      </div>
+    </div>
+
+    <section class="description">
+
+      <h2>À propos de l'album</h2>
+
+      <p>
+        {{ a.description_album ||
+          'Aucune description disponible pour le moment.' }}
+      </p>
+
+    </section>
+
+    @if (erreurFavoris()) {
+      <p class="erreur" role="alert">{{ erreurFavoris() }}</p>
+    }
+
+    @if (succesPlaylist()) {
+      <p class="succes" role="status">{{ succesPlaylist() }}</p>
+    }
+
+    <section class="morceaux-section">
+
+      <h2>Morceaux</h2>
+
+      <div class="morceaux-list">
+
+        <div class="list-header">
+          <span>#</span>
+          <span>Titre</span>
+          <span>Durée</span>
+          <span>Actions</span>
+        </div>
+
+        @for (morceau of a.morceaux; track morceau.id_morceau) {
+
+          <article class="morceau-row">
+
+            <span class="numero">
+              {{ morceau.numero_piste ?? '—' }}
+            </span>
+
+            <div class="morceau-info">
+              <h3>{{ morceau.titre_morceau }}</h3>
+              <p>{{ a.nom_artiste }}</p>
+            </div>
+
+            <span class="duree">
+              {{ formatDuree(morceau.duree) }}
+            </span>
+
+            <div class="actions">
+
+              <button
+                type="button"
+                class="btn-favori"
+                [class.favori-actif]="estMorceauFavori(morceau.id_morceau)"
+                [attr.aria-pressed]="estMorceauFavori(morceau.id_morceau)"
+                [attr.aria-label]="estMorceauFavori(morceau.id_morceau)
+                  ? 'Retirer des favoris'
+                  : 'Ajouter aux favoris'"
+                [disabled]="favorisEnCours().includes('morceau-' + morceau.id_morceau)"
+                (click)="toggleFavori(morceau.id_morceau, 'morceau')">
+
+                {{ estMorceauFavori(morceau.id_morceau) ? '♥' : '♡' }}
+
+              </button>
+
+              <button
+                type="button"
+                class="btn-playlist"
+                title="Ajouter à une playlist"
+                aria-label="Ajouter à une playlist"
+                (click)="ouvrirPlaylists(morceau.id_morceau)">
+                +
+              </button>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <p class="message">Aucun morceau disponible.</p>
+
+        }
+
+      </div>
+
+    </section>
+
+    <app-avis-album [idAlbum]="a.id_album"></app-avis-album>
+
+  }
+
+  @if (modalPlaylist()) {
+
+    <div class="modal-overlay">
+
+      <section
+        class="modal-playlist"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Ajouter à une playlist"
+        (keydown.escape)="fermerPlaylists()">
+
+        <div class="modal-header">
+
+          <h2>Ajouter à une playlist</h2>
+
+          <button
+            type="button"
+            class="btn-fermer"
+            aria-label="Fermer"
+            [disabled]="ajoutEnCours()"
+            (click)="fermerPlaylists()">×</button>
+
+        </div>
+
+        @if (erreurPlaylist()) {
+          <p class="erreur" role="alert">{{ erreurPlaylist() }}</p>
+        }
+
+        @if (chargementPlaylists()) {
+          <p class="message">Chargement des playlists...</p>
+        } @else {
+
+          <div class="modal-list">
+
+            @for (p of playlists(); track p.id_playlist) {
+
+              <button
+                type="button"
+                class="playlist-option"
+                [disabled]="ajoutEnCours()"
+                (click)="ajouterDansPlaylist(p.id_playlist)">
+
+                <span>♫</span>
+
+                <div>
+                  <strong>{{ p.nom_playlist }}</strong>
+                  <p>{{ p.nombre_morceaux ?? 0 }} morceau(x)</p>
+                </div>
+
+                <span>+</span>
+
+              </button>
+
+            } @empty {
+
+              <p class="message">Aucune playlist disponible.</p>
+
+              <a routerLink="/profil/playlists" class="artiste-link">
+                Créer une playlist
+              </a>
+
+            }
+
+          </div>
+
+        }
+
+        <button
+          type="button"
+          class="btn-annuler"
+          [disabled]="ajoutEnCours()"
+          (click)="fermerPlaylists()">
+          Annuler
+        </button>
+
+      </section>
+
+    </div>
+
+  }
+
+</section>

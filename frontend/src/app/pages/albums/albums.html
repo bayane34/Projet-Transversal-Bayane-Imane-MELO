@@ -1,4 +1,4 @@
-<section class="albums-page">
+﻿<section class="albums-page">
 
     <div class="page-header">
         <h1>Albums<span>.</span></h1>
@@ -72,7 +72,7 @@
 
                     <div class="album-info">
 
-                        <h3>{{ album.titre_album }}</h3>
+                        <h3><a class="album-detail-link" [routerLink]="['/albums', album.id_album]">{{ album.titre_album }}</a></h3>
 
                         <p>{{ album.nom_artiste }}</p>
 

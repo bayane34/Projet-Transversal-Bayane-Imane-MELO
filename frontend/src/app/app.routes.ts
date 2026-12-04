@@ -1,8 +1,9 @@
-import { Routes } from '@angular/router';
+﻿import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Artistes } from './pages/artistes/artistes';
 import { ArtisteDetail } from './pages/artiste-detail/artiste-detail';
 import { Albums } from './pages/albums/albums';
+import { AlbumDetail } from './pages/album-detail/album-detail';
 import { Morceaux } from './pages/morceaux/morceaux';
 import { Connexion } from './pages/connexion/connexion';
 import { Inscription } from './pages/inscription/inscription';
@@ -21,6 +22,7 @@ export const routes: Routes = [
     { path: 'artistes', component: Artistes },
     { path: 'artistes/:id', component: ArtisteDetail },
     { path: 'albums', component: Albums },
+    { path: 'albums/:id', component: AlbumDetail },
     { path: 'morceaux', component: Morceaux },
     {
   path: 'connexion',
